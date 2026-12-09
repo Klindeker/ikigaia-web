@@ -127,6 +127,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta{background:var(--deep);color:#fff;border-radius:16px;padding:22px}
 .cta h3{font-size:22px;color:#fff}
 .cta p{color:#d7ecef;margin:8px 0 16px;font-size:15px}
+.cta .hint{margin:12px 0 0;font-size:14px;color:#d7ecef}
+.cta .hint b{color:#fff}
 .cta small{display:block;margin-top:10px;color:#a9cdd3;font-size:13px}
 .whois{border-top:1px solid rgba(255,255,255,.2);margin-top:18px;padding-top:14px;font-size:14px;color:#d7ecef}
 .whois b{display:block;color:#fff;margin-bottom:2px}

@@ -2,6 +2,8 @@
 {
 // Pega aquí el enlace de tu página de reservas de Google Calendar (empieza por https://calendar.app.google/)
 const BOOKING="https://calendar.app.google/4vXESbz1hK6KTVC2A";
+const track=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:true})}catch(_){}};
+let started=false;
 const Q1={t:"¿Cuál es tu situación ahora?",o:[
 ["Estoy estudiando o buscando mi primer empleo",{exp:3}],
 ["Trabajo en un puesto no técnico (administración, ventas, atención al cliente…)",{prof:3}],
@@ -143,7 +145,7 @@ function otherBox(){return `<div class="other"><label for="otherTxt">Cuéntanos 
 function next(){if(i<Q.length-1){i++;show()}else result()}
 qEl.addEventListener("click",e=>{
 if(e.target.id==="otherGo"){const v=$("otherTxt").value.trim();if(!v){$("otherTxt").focus();return}other=v;next();return}
-const b=e.target.closest(".opt");if(!b)return;if(i===0&&ans[0]!==+b.dataset.k)ans.length=0;ans[i]=+b.dataset.k;
+const b=e.target.closest(".opt");if(!b)return;if(!started){started=true;track("test-iniciado","Test iniciado")}if(i===0&&ans[0]!==+b.dataset.k)ans.length=0;ans[i]=+b.dataset.k;
 if(qv(i).o[ans[i]][2]==="other"){show();const t=$("otherTxt");t.value=other;t.focus();return}
 if(i===0)other="";
 b.classList.add("sel");setTimeout(next,220)});
@@ -156,16 +158,18 @@ const sg=seg(),key=sg==="est"?"exp":sg==="org"?"lid":Object.keys(sc).sort((a,b)=
 let talks=[...p.t];
 if(fl.has("fear")&&!talks.includes("piedras"))talks.splice(1,0,"piedras");
 if(org&&!talks.includes("empresa"))talks.push("empresa");
+track("test-completado/"+key,"Test completado: "+p.n);
 const tip=[...fl].find(f=>TIP[f]),fmt=[...fl].find(f=>FMT[f]);
 const cta=org?["Una primera sesión gratuita para tu organización","10 minutos para entender vuestro colectivo y proponeros la charla o el acompañamiento que más valor os aporte. Antes de contratar nada, conocéis al equipo que lo impartiría.","Reservar sesión gratuita"]:["Tu primera sesión de orientación, gratis","10 minutos para revisar tu resultado y salir con un siguiente paso claro. Sin compromiso: antes de contratar nada, ves quién hay detrás.","Reservar mi sesión gratuita"];
 res.innerHTML=`<div class="prof"><div><span class="tag">Tu perfil</span><h2>${p.n}</h2><p class="lede">${p.l}</p>${other?`<p class="sit">Tu situación: ${esc(other)}</p>`:""}</div>
-<div class="cta"><h3>${cta[0]}</h3><p>${cta[1]}</p><a class="btn" href="${BOOKING||"https://calendar.app.google/"}" target="_blank" rel="noopener">${cta[2]}</a><div class="whois"><b>Quién hay detrás</b>IkigaIA nace de la experiencia de José María Lucas: Director de IA en una multinacional, profesor del Máster en Gestión de Proyectos de IA en UNIR y 8 años creando equipos de IA desde cero.</div><small>Reservas en Google Calendar: eliges día y hora, dejas tu nombre y email, y recibes la invitación con el enlace de videollamada. Sin crear ninguna cuenta.${BOOKING?"":" (Enlace de ejemplo)"}</small></div></div>
+<div class="cta"><h3>${cta[0]}</h3><p>${cta[1]}</p><a class="btn" id="resBook" href="${BOOKING||"https://calendar.app.google/"}" target="_blank" rel="noopener">${cta[2]}</a><p class="hint">Al reservar, indica tu perfil en el formulario: <b>${p.n}</b></p><div class="whois"><b>Quién hay detrás</b>IkigaIA nace de la experiencia de José María Lucas: Director de IA en una multinacional, profesor del Máster en Gestión de Proyectos de IA en UNIR y 8 años creando equipos de IA desde cero.</div><small>Reservas en Google Calendar: eliges día y hora, dejas tu nombre y email, y recibes la invitación con el enlace de videollamada. Sin crear ninguna cuenta.${BOOKING?"":" (Enlace de ejemplo)"}</small></div></div>
 <div class="sec"><h3>Cómo te acompañamos</h3><ol class="route">${p.r.map((r,k)=>`<li><span class="st">${k+1}</span><b>${r[0]}</b><p>${r[1]}</p></li>`).join("")}</ol></div>
 <div class="sec notes">${[FMT[fmt],TIP[tip]].filter(Boolean).map(n=>`<div class="notebox"><b>${n[0]}</b>${n[1]}</div>`).join("")}</div>
 <div class="sec"><h3>Puedes empezar ya</h3><ol class="steps">${p.s.map(s=>`<li><span>${s}</span></li>`).join("")}</ol></div>
 <div class="sec"><h3>Charlas y talleres que te ayudarán</h3><div class="talks">${talks.slice(0,4).map(t=>{const d=T[t];return `<div class="talk"><span class="kind">${d[0]}</span>${d[3]?'<span class="soon">Próximamente</span>':""}<b>${d[1]}</b><p>${d[2]}</p></div>`}).join("")}</div></div>
 <div class="after"><button class="sec2" type="button" id="copy">Copiar mi resultado</button><button class="sec2" type="button" id="again">Repetir el test</button></div>`;
 quiz.style.display="none";res.classList.add("on");res.scrollIntoView({behavior:"smooth",block:"start"});
+$("resBook").addEventListener("click",()=>track("reserva/test-"+key,"Reserva desde el test: "+p.n));
 $("again").addEventListener("click",()=>{ans=[];i=0;res.classList.remove("on");quiz.style.display="";show()});
 $("copy").addEventListener("click",async e=>{const txt=`Mi perfil IkigaIA: ${p.n}\n${other?"Mi situación: "+other+"\n":""}Charlas: ${talks.slice(0,4).map(t=>T[t][1]).join(", ")}\nPasos:\n- ${p.s.join("\n- ")}`;try{await navigator.clipboard.writeText(txt);e.target.textContent="Copiado"}catch(_){e.target.textContent="No se pudo copiar"}});
 }
