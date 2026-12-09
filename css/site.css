@@ -255,3 +255,4 @@ a.door.org:hover{border-color:var(--sun)}
 .strip .hl li{position:relative;padding-left:28px}
 .strip .hl li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:13px;border-radius:48% 52% 44% 56%/58% 50% 50% 42%;background:var(--sun)}
 .strip .hl b{color:var(--ink)}
+.founder ul b{color:#fff}
