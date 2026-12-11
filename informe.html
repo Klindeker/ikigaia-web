@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe de impacto · IkigaIA</title>
+<meta name="claude:search" content="Página de IkigaIA, web de orientación y acompañamiento profesional en inteligencia artificial para personas y organizaciones, con un test de seis preguntas, charlas y talleres, y reserva de una primera sesión gratuita. Diseño en petróleo y naranja con un camino de piedras hacia el amanecer.">
+<meta name="description" content="Generador del informe de impacto de una sesión.">
+<link rel="canonical" href="https://ikigaia.es/informe">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e4d5c">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="IkigaIA">
+<meta property="og:url" content="https://ikigaia.es/informe">
+<meta property="og:title" content="Informe de impacto · IkigaIA">
+<meta property="og:description" content="Generador del informe de impacto de una sesión.">
+<meta property="og:image" content="https://ikigaia.es/img/og-ikigaia.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IkigaIA: IA, de amenaza a oportunidad">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Ikiga<span>IA</span></a>
+<nav class="menu" aria-label="Principal"><a href="como-te-ayudamos.html">Para ti</a><a href="empresas.html">Para empresas</a><a href="organizaciones.html">Educación y entidades</a><a href="aprende.html">Aprende IA</a><a href="quienes-somos.html">Quiénes somos</a><a class="btn" href="test.html">Haz el test</a></nav>
+<details class="mnav"><summary aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><nav aria-label="Menú móvil"><a href="como-te-ayudamos.html">Para ti</a><a href="empresas.html">Para empresas</a><a href="organizaciones.html">Educación y entidades</a><a href="aprende.html">Aprende IA</a><a href="quienes-somos.html">Quiénes somos</a><a class="btn" href="test.html">Haz el test</a></nav></details>
+</div></header>
+
+<section class="band pagehead noprint"><div class="wrap"><h1>Informe de impacto</h1><p>Descarga la hoja de respuestas en CSV (Archivo → Descargar → Valores separados por comas) y súbela aquí. El archivo se procesa solo en tu navegador.</p></div></section>
+
+<section class="band"><div class="wrap">
+<div class="card cform noprint">
+<div class="frow"><label for="infFile">Archivo CSV de respuestas</label><input id="infFile" type="file" accept=".csv,text/csv"></div>
+<div class="frow"><label for="infOrg">Nombre de la entidad para el informe (opcional)</label><input id="infOrg" type="text" placeholder="Por ejemplo: Fundación Tomillo"></div>
+<div class="frow" id="infPick" hidden><label for="infSel">Sesión</label><select id="infSel"></select></div>
+</div>
+<div id="infOut" aria-live="polite"></div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+<span>© 2026 IkigaIA · Orientación y acompañamiento profesional en IA · <a href="mailto:contacto@ikigaia.es">contacto@ikigaia.es</a></span>
+<nav aria-label="Legal"><a href="charlas.html">Charlas y talleres</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a></nav>
+</div></footer>
+<script src="js/ruta.js"></script>
+<script src="js/impacto.js"></script>
+<script data-goatcounter="https://ikigaia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

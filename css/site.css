@@ -263,7 +263,7 @@ a.door.org:hover{border-color:var(--sun)}
 .fcard{margin-top:0}
 .cform{display:grid;gap:16px}
 .frow label{display:block;font-weight:600;margin-bottom:6px}
-.cform input[type=text],.cform input[type=email],.cform select,.cform textarea{width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.cform input[type=text],.cform input[type=email],.cform input[type=date],.cform input[type=file],.cform select,.cform textarea{width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .cform textarea{resize:vertical;min-height:120px}
 .cform input:focus,.cform select:focus,.cform textarea:focus{border-color:var(--sun);outline:none}
 .consent{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:14px;color:var(--soft);align-items:start}
@@ -438,3 +438,30 @@ a.rlink h3::after{content:" ↗";color:var(--teal);font-size:.8em}
 .cassume summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:40px}
 .cassume p{margin-top:8px}
 #cmail .orow input[type=text]{flex:1 1 10em}
+
+/* Impacto */
+.scale{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.scale span{font-size:13px;color:var(--soft);min-width:70px}
+.scale span:last-child{text-align:right}
+.scale button{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:17px;color:var(--ink)}
+.scale button.on{background:var(--sun);border-color:var(--sun);color:#fff}
+.crea{max-width:640px}
+.creaout .lede{margin-top:10px}
+.qrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+.qrs>div{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;background:#fff;color:#12242a}
+.qrs .qr svg{width:100%;max-width:220px;height:auto}
+.qrs a{font-size:12px;word-break:break-all;color:#0e4d5c}
+@media(max-width:560px){.qrs{grid-template-columns:minmax(0,1fr)}}
+.ireport{margin-top:22px;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);background:#fff;color:#12242a}
+.ihead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.ihead h2{font-size:clamp(24px,3vw,32px);margin-top:8px}.ihead p{color:#4b5f65;margin-top:6px}
+.ilogo{font-family:Sora,sans-serif;font-weight:700;font-size:22px;color:#0e4d5c}.ilogo span{color:#c8461c}
+.ihls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.ihl{background:#ffe6da;border-radius:14px;padding:14px}.ihl b{display:block;font-family:Sora,sans-serif;font-size:24px;color:#0e4d5c}.ihl span{font-size:13px;color:#4b5f65}
+.irow{display:grid;grid-template-columns:200px minmax(0,1fr) 70px;gap:14px;align-items:center;border-top:1px solid #d9e3e5;padding:12px 0}
+.ilab small{display:block;color:#5a6b70;font-size:12px}
+.ibars{display:grid;gap:6px}.ibars div{display:grid;grid-template-columns:70px minmax(0,1fr) 50px;gap:8px;align-items:center;font-size:13px}
+.ibars i{display:block;height:12px;border-radius:999px;min-width:2px}.ibars b{text-align:right}
+.idelta{font-family:Sora,sans-serif;font-weight:700;color:#c8461c;text-align:right}
+@media(max-width:700px){.irow{grid-template-columns:minmax(0,1fr)}.ihls{grid-template-columns:minmax(0,1fr)}.idelta{text-align:left}}
+@media print{.top,.foot,.noprint,#crea .frow,#crea>button{display:none!important}body{background:#fff}.band{padding:0}.ireport{border:0}}
