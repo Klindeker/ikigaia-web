@@ -316,3 +316,15 @@ a.rlink h3::after{content:" ↗";color:var(--teal);font-size:.8em}
 .talk.rlink small{color:var(--soft);font-size:13px;margin-top:auto}
 .coursenote{margin-top:14px;font-size:15px;color:var(--soft)}
 .coursenote a{color:var(--teal);font-weight:600}
+.pmethod{list-style:none;counter-reset:pm;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pmethod li{counter-increment:pm;background:var(--peach);border-radius:16px;padding:16px 16px 16px 58px;position:relative}
+.pmethod li::before{content:counter(pm);position:absolute;left:16px;top:16px;display:grid;place-items:center;width:30px;height:27px;border-radius:48% 52% 44% 56%/58% 50% 50% 42%;background:var(--teal);color:#fff;font-weight:600;font-size:14px}
+.pmethod b{display:block}.pmethod span{color:var(--soft);font-size:15px}
+@media(max-width:900px){.pmethod{grid-template-columns:minmax(0,1fr)}}
+.pex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-top:18px}
+.pcol{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.pcol.good{border-color:var(--teal)}
+.pq{margin-top:8px;font-size:16px}
+@media(max-width:760px){.pex{grid-template-columns:minmax(0,1fr)}}
+.list.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+@media(max-width:600px){.list.two{grid-template-columns:minmax(0,1fr)}}
