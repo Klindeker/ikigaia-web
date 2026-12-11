@@ -35,9 +35,12 @@
 <section class="band pagehead"><div class="wrap"><h1>Cuéntanos tu caso</h1><p>Si aún no quieres reservar, escríbenos en dos líneas qué te preocupa o qué te gustaría conseguir con la IA. Te respondemos con una primera orientación.</p></div></section>
 
 <section class="band"><div class="wrap ccols">
-<div class="card fcard"><form class="cform" name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="contacto">
-<p class="hp"><label>No rellenar: <input name="bot-field"></label></p>
+<div class="card fcard"><form class="cform" name="contacto" method="POST" action="https://api.web3forms.com/submit">
+<input type="hidden" name="access_key" value="PENDIENTE_WEB3FORMS_KEY">
+<input type="hidden" name="subject" value="Nuevo mensaje desde ikigaia.es">
+<input type="hidden" name="from_name" value="Web IkigaIA">
+<input type="hidden" name="redirect" value="https://ikigaia.es/gracias">
+<p class="hp"><label>No rellenar: <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
 <div class="frow"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required></div>
 <div class="frow"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
 <div class="frow"><label for="c-tipo">¿Quién eres?</label><select id="c-tipo" name="tipo">

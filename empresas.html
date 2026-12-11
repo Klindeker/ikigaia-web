@@ -84,9 +84,12 @@
 <section class="band" id="escribenos"><div class="wrap ccols">
 <div><h2>Cuéntanos tu reto</h2><p class="intro">Escríbenos en dos líneas qué queréis conseguir con la IA y te respondemos en 48 horas con una primera propuesta de por dónde empezar.</p>
 <p class="acts2"><a class="btn line" href="https://calendar.app.google/4vXESbz1hK6KTVC2A" target="_blank" rel="noopener" data-goatcounter-click="reserva/empresas" data-goatcounter-title="Reserva desde Empresas">Prefiero una llamada de 10 min</a></p></div>
-<div class="card fcard"><form class="cform" name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="contacto">
-<p class="hp"><label>No rellenar: <input name="bot-field"></label></p>
+<div class="card fcard"><form class="cform" name="contacto" method="POST" action="https://api.web3forms.com/submit">
+<input type="hidden" name="access_key" value="PENDIENTE_WEB3FORMS_KEY">
+<input type="hidden" name="subject" value="Nuevo mensaje desde ikigaia.es">
+<input type="hidden" name="from_name" value="Web IkigaIA">
+<input type="hidden" name="redirect" value="https://ikigaia.es/gracias">
+<p class="hp"><label>No rellenar: <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
 <div class="frow"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required></div>
 <div class="frow"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
 <div class="frow"><label for="c-tipo">¿Quién eres?</label><select id="c-tipo" name="tipo">
