@@ -114,6 +114,15 @@ V[4].est=V[4].oth=V[4].trab;
 const seg=()=>[ "est","trab","trab","trab","org","oth"][ans[0]]||"trab";
 const qv=k=>k===0?Q1:V[k-1][seg()];
 const Q={length:6};
+const C={
+eoai:["Curso · Español","Elementos de la IA","El punto de partida de referencia: qué es la IA, sin matemáticas ni código.","Gratis, con certificado · ~30 h","https://www.elementsofai.com/es/"],
+ai4e:["Curso · Español","IA para todos (Andrew Ng)","Qué puede y qué no puede hacer la IA y cómo se aplica en una organización.","Clases gratis · ~7 h","https://www.coursera.org/learn/ai-for-everyone-es"],
+dot:["Vídeos · Español","Dot CSV","Divulgación de IA en español para estar al día de forma amena.","YouTube · gratis","https://www.youtube.com/@DotCSV"],
+b3:["Vídeos · Inglés","Redes neuronales (3Blue1Brown)","La explicación visual de cómo aprende una red neuronal y cómo funcionan los modelos de lenguaje.","YouTube · gratis · ~2-3 h","https://www.3blue1brown.com/topics/neural-networks"],
+ms:["Microsoft Learn · Español","Rutas de IA de Microsoft","Módulos cortos sobre fundamentos de IA e IA generativa, a tu ritmo.","Gratis · con insignias","https://learn.microsoft.com/es-es/training/"],
+sepe:["Formación pública","Cursos de IA del SEPE y Fundae","Cursos gratuitos para personas en desempleo y trabajadores en activo.","Busca «inteligencia artificial»","https://www.fundae.es/"]
+};
+const PC={exp:["eoai","dot","sepe"],prof:["ai4e","ms","eoai"],tec:["ai4e","b3","dot"],lid:["ai4e","ms","eoai"]};
 const T={
 piedras:["Charla","Las piedras del camino","De analista a director de IA: resiliencia, síndrome del impostor y cómo decidir qué haces con los obstáculos."],
 de1ax:["Taller interactivo","De 1 a X: crea tu equipo de IA","Montas un equipo de IA desde cero, descubres cada rol y puntúas con el Ikigai cuál encaja contigo."],
@@ -165,16 +174,17 @@ res.innerHTML=`<div class="prof"><div><span class="tag">Tu perfil</span><h2>${p.
 <div class="cta"><h3>${cta[0]}</h3><p>${cta[1]}</p><a class="btn" id="resBook" href="${BOOKING||"https://calendar.app.google/"}" target="_blank" rel="noopener">${cta[2]}</a><p class="hint">Al reservar, indica tu perfil en el formulario: <b>${p.n}</b></p><div class="whois"><b>Quién hay detrás</b>IkigaIA nace de la experiencia de José María Lucas: Director de IA en una multinacional, profesor del Máster en Gestión de Proyectos de IA en UNIR y 8 años creando equipos de IA desde cero.</div><small>Reservas en Google Calendar: eliges día y hora, dejas tu nombre y email, y recibes la invitación con el enlace de videollamada. Sin crear ninguna cuenta.${BOOKING?"":" (Enlace de ejemplo)"}</small></div></div>
 <div class="sec"><h3>Cómo te acompañamos</h3><ol class="route">${p.r.map((r,k)=>`<li><span class="st">${k+1}</span><b>${r[0]}</b><p>${r[1]}</p></li>`).join("")}</ol></div>
 <div class="sec notes">${[FMT[fmt],TIP[tip]].filter(Boolean).map(n=>`<div class="notebox"><b>${n[0]}</b>${n[1]}</div>`).join("")}</div>
+<div class="sec"><h3>Cursos gratuitos recomendados para tu perfil</h3><div class="talks">${PC[key].map(c=>{const d=C[c];return `<a class="talk rlink" href="${d[4]}" target="_blank" rel="noopener"><span class="kind">${d[0]}</span><b>${d[1]}</b><p>${d[2]}</p><small>${d[3]}</small></a>`}).join("")}</div><p class="coursenote">¿No sabes por cuál empezar o te cuesta mantener el ritmo? En la <a href="${BOOKING}" target="_blank" rel="noopener">sesión de orientación gratuita</a> elegimos juntos tu ruta y, si quieres, te acompañamos con seguimiento de tu avance.</p></div>
 <div class="sec"><h3>Puedes empezar ya</h3><ol class="steps">${p.s.map(s=>`<li><span>${s}</span></li>`).join("")}</ol></div>
 <div class="sec"><h3>Charlas y talleres que te ayudarán</h3><div class="talks">${talks.slice(0,4).map(t=>{const d=T[t];return `<div class="talk"><span class="kind">${d[0]}</span>${d[3]?'<span class="soon">Próximamente</span>':""}<b>${d[1]}</b><p>${d[2]}</p></div>`}).join("")}</div></div>
 <div class="after"><button class="sec2" type="button" id="copy">Copiar mi resultado</button><button class="sec2" type="button" id="again">Repetir el test</button></div>`;
 quiz.style.display="none";res.classList.add("on");res.scrollIntoView({behavior:"smooth",block:"start"});
 $("resBook").addEventListener("click",()=>track("reserva/test-"+key,"Reserva desde el test: "+p.n));
 $("mailForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button");b.disabled=true;
-const body=JSON.stringify({access_key:"14d08db5-c3b8-4e7e-ab9b-5f097a81cf48",subject:"Resultado del test: "+p.n,from_name:"Test IkigaIA",email:$("mailIn").value.trim(),perfil:p.n,situacion:other||"",consentimiento:"si"});
+const body=JSON.stringify({access_key:"14d08db5-c3b8-4e7e-ab9b-5f097a81cf48",subject:"Resultado del test: "+p.n,from_name:"Test IkigaIA",email:$("mailIn").value.trim(),perfil:p.n,cursos:PC[key].map(c=>C[c][1]+" ("+C[c][4]+")").join(" | "),situacion:other||"",consentimiento:"si"});
 try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body});const j=await r.json();if(!j.success)throw 0;$("mailres").innerHTML='<b>¡Hecho!</b><p class="ok">Te enviaremos tu resultado en breve. Mientras tanto, si quieres, reserva tu sesión gratuita.</p>';track("test-email/"+key,"Email de resultado: "+p.n)}catch(_){b.disabled=false;b.textContent="Reintentar"}});
 $("again").addEventListener("click",()=>{ans=[];i=0;res.classList.remove("on");quiz.style.display="";show()});
-$("copy").addEventListener("click",async e=>{const txt=`Mi perfil IkigaIA: ${p.n}\n${other?"Mi situación: "+other+"\n":""}Charlas: ${talks.slice(0,4).map(t=>T[t][1]).join(", ")}\nPasos:\n- ${p.s.join("\n- ")}`;try{await navigator.clipboard.writeText(txt);e.target.textContent="Copiado"}catch(_){e.target.textContent="No se pudo copiar"}});
+$("copy").addEventListener("click",async e=>{const txt=`Mi perfil IkigaIA: ${p.n}\n${other?"Mi situación: "+other+"\n":""}Charlas: ${talks.slice(0,4).map(t=>T[t][1]).join(", ")}\nCursos recomendados:\n- ${PC[key].map(c=>C[c][1]+": "+C[c][4]).join("\n- ")}\nPasos:\n- ${p.s.join("\n- ")}`;try{await navigator.clipboard.writeText(txt);e.target.textContent="Copiado"}catch(_){e.target.textContent="No se pudo copiar"}});
 }
 show();
 }

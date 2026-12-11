@@ -309,3 +309,10 @@ a.rlink h3::after{content:" ↗";color:var(--teal);font-size:.8em}
 @media(max-width:600px){#rutas .list{grid-template-columns:minmax(0,1fr)}}
 .fnote2{margin-top:22px;font-size:14px;color:var(--soft)}
 .strip2{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.testcta{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;background:var(--deep);color:#fff;border-radius:18px;padding:20px 24px;margin-top:22px}
+.testcta b{font-family:Sora,sans-serif;font-size:20px}
+.testcta p{color:#d7ecef;margin-top:6px;max-width:62ch;font-size:15px}
+.talk.rlink{display:flex;flex-direction:column;gap:6px}
+.talk.rlink small{color:var(--soft);font-size:13px;margin-top:auto}
+.coursenote{margin-top:14px;font-size:15px;color:var(--soft)}
+.coursenote a{color:var(--teal);font-weight:600}
