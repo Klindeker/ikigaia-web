@@ -328,3 +328,9 @@ a.rlink h3::after{content:" ↗";color:var(--teal);font-size:.8em}
 @media(max-width:760px){.pex{grid-template-columns:minmax(0,1fr)}}
 .list.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
 @media(max-width:600px){.list.two{grid-template-columns:minmax(0,1fr)}}
+.doors.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.doors.four{grid-template-columns:minmax(0,1fr)}}
+.aud{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-top:4px;font-family:Inter,system-ui,sans-serif;letter-spacing:0}
+.list.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px}
+@media(max-width:1000px){.list.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.list.four{grid-template-columns:minmax(0,1fr)}}
