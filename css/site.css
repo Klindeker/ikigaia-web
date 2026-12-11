@@ -256,3 +256,28 @@ a.door.org:hover{border-color:var(--sun)}
 .strip .hl li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:13px;border-radius:48% 52% 44% 56%/58% 50% 50% 42%;background:var(--sun)}
 .strip .hl b{color:var(--ink)}
 .founder ul b{color:#fff}
+
+/* Formularios */
+.ccols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.ccols{grid-template-columns:minmax(0,1fr)}}
+.fcard{margin-top:0}
+.cform{display:grid;gap:16px}
+.frow label{display:block;font-weight:600;margin-bottom:6px}
+.cform input[type=text],.cform input[type=email],.cform select,.cform textarea{width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.cform textarea{resize:vertical;min-height:120px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{border-color:var(--sun);outline:none}
+.consent{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:14px;color:var(--soft);align-items:start}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--sun)}
+.consent a{color:var(--teal)}
+.cform .btn{justify-self:start}
+.fnote{font-size:14px;color:var(--soft)}
+.hp{position:absolute;left:-9999px}
+.cside h2{font-size:clamp(24px,3vw,32px)}
+.cside p{color:var(--soft);margin-top:12px}
+.cside .mail a{color:var(--teal);font-weight:600}
+.mailres{margin-top:16px;background:var(--peach);border-radius:16px;padding:18px}
+.mailres b{display:block;font-family:Sora,sans-serif;font-size:18px;margin-bottom:6px}
+.mailres p{color:var(--soft);font-size:15px;margin-bottom:12px}
+.mailres .orow input[type=email]{flex:1 1 14em}
+.mailres .consent{margin-top:10px}
+.mailres .ok{color:var(--ink);font-weight:600}
