@@ -45,6 +45,6 @@ document.addEventListener("submit",async function(e){if(e.target.id!=="rsend")re
  try{var r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:W3F,subject:"Mi ruta: "+(S.perfil||"sin perfil"),from_name:"Mi ruta IkigaIA",email:document.getElementById("rmail").value.trim(),ruta:text(),consentimiento:"si"})});var j=await r.json();if(!j.success)throw 0;
  e.target.outerHTML='<p class="rok"><b>¡Enviada!</b> La revisaremos contigo. Si aún no tienes cita, <a href="https://calendar.app.google/4vXESbz1hK6KTVC2A" target="_blank" rel="noopener">reserva tu sesión gratuita</a>.</p>';track("ruta/enviada","Mi ruta enviada")}catch(_){b.disabled=false;b.textContent="Reintentar"}});
 document.addEventListener("click",function(e){if(e.target.id!=="rreset")return;S={c:{},rec:[],perfil:""};save(S);refresh()});
-window.IkRuta={enhance:enhance,setProfile:function(perfil,ids){S.perfil=perfil;S.rec=ids.filter(function(k){return CAT[k]});save(S);refresh()},text:text};
+window.IkRuta={addRec:function(ids){ids.forEach(function(k){if(CAT[k]&&S.rec.indexOf(k)<0)S.rec.push(k)});save(S);refresh()},enhance:enhance,setProfile:function(perfil,ids){S.perfil=perfil;S.rec=ids.filter(function(k){return CAT[k]});save(S);refresh()},text:text};
 if(document.readyState!=="loading")enhance();else document.addEventListener("DOMContentLoaded",function(){enhance()});
 })();
