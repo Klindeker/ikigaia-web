@@ -119,11 +119,11 @@ eoai:["Curso · Español","Elementos de la IA","El punto de partida de referenci
 ai4e:["Curso · Español","IA para todos (Andrew Ng)","Qué puede y qué no puede hacer la IA y cómo se aplica en una organización.","Clases gratis · ~7 h","https://www.coursera.org/learn/ai-for-everyone-es"],
 dot:["Vídeos · Español","Dot CSV","Divulgación de IA en español para estar al día de forma amena.","YouTube · gratis","https://www.youtube.com/@DotCSV"],
 b3:["Vídeos · Inglés","Redes neuronales (3Blue1Brown)","La explicación visual de cómo aprende una red neuronal y cómo funcionan los modelos de lenguaje.","YouTube · gratis · ~2-3 h","https://www.3blue1brown.com/topics/neural-networks"],
-ms:["Microsoft Learn · Español","Rutas de IA de Microsoft","Módulos cortos sobre fundamentos de IA e IA generativa, a tu ritmo.","Gratis · con insignias","https://learn.microsoft.com/es-es/training/"],
+ms:["Microsoft Learn · Español","Trabaja de forma más inteligente con IA (Microsoft Learn)","Ruta gratuita en español para escribir prompts eficaces con Copilot en Word, Excel, Outlook y Teams.","Gratis · con insignias","https://learn.microsoft.com/es-es/training/paths/craft-effective-prompts-copilot-microsoft-365/"],
 afl:["Curso · Metodología","AI Fluency (Anthropic Academy)","Aprende a trabajar con ChatGPT, Claude o Copilot con un método: qué delegar, cómo describir la tarea, cómo evaluar la respuesta y cómo usarla con responsabilidad. Con ejercicios.","Gratis, con certificado · 3-4 h","https://anthropic.skilljar.com/ai-fluency-framework-foundations"],
 lp:["Guía · Español","Learn Prompting","Guía práctica para escribir prompts, de lo básico a técnicas avanzadas, con ejemplos que puedes copiar y probar.","Gratis · a tu ritmo","https://learnprompting.org/es/docs/intro"],
-met:["Práctica · IkigaIA","Tu primer prompt con método","Seis pasos y un ejercicio para practicar hoy mismo con la herramienta que ya usas.","10 minutos · gratis","aprende.html#prompts"],
-sepe:["Formación pública","Cursos de IA del SEPE y Fundae","Cursos gratuitos para personas en desempleo y trabajadores en activo.","Busca «inteligencia artificial»","https://www.fundae.es/"]
+met:["Ejercicio práctico · IkigaIA","Tu primer prompt con método","Seis pasos y un ejercicio para practicar hoy mismo con la herramienta que ya usas.","10 minutos · gratis","aprende.html#prompts"],
+sepe:["Formación pública","Cursos gratuitos de Fundae (Digitalízate)","Cursos gratuitos para personas en desempleo y trabajadores en activo.","Busca «inteligencia artificial»","https://www.fundae.es/digitalizate"]
 };
 const PC={exp:["eoai","dot","sepe"],prof:["ai4e","ms","eoai"],tec:["ai4e","b3","dot"],lid:["ai4e","ms","eoai"]};
 const usesGenAI=()=>{const builds=ans[2]===3;const named=/chat ?gpt|claude|copilot|gemini|\bia\b/i.test(other||"");return !builds||named};
