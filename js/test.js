@@ -171,7 +171,7 @@ res.innerHTML=`<div class="prof"><div><span class="tag">Tu perfil</span><h2>${p.
 quiz.style.display="none";res.classList.add("on");res.scrollIntoView({behavior:"smooth",block:"start"});
 $("resBook").addEventListener("click",()=>track("reserva/test-"+key,"Reserva desde el test: "+p.n));
 $("mailForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button");b.disabled=true;
-const body=JSON.stringify({access_key:"PENDIENTE_WEB3FORMS_KEY",subject:"Resultado del test: "+p.n,from_name:"Test IkigaIA",email:$("mailIn").value.trim(),perfil:p.n,situacion:other||"",consentimiento:"si"});
+const body=JSON.stringify({access_key:"14d08db5-c3b8-4e7e-ab9b-5f097a81cf48",subject:"Resultado del test: "+p.n,from_name:"Test IkigaIA",email:$("mailIn").value.trim(),perfil:p.n,situacion:other||"",consentimiento:"si"});
 try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body});const j=await r.json();if(!j.success)throw 0;$("mailres").innerHTML='<b>¡Hecho!</b><p class="ok">Te enviaremos tu resultado en breve. Mientras tanto, si quieres, reserva tu sesión gratuita.</p>';track("test-email/"+key,"Email de resultado: "+p.n)}catch(_){b.disabled=false;b.textContent="Reintentar"}});
 $("again").addEventListener("click",()=>{ans=[];i=0;res.classList.remove("on");quiz.style.display="";show()});
 $("copy").addEventListener("click",async e=>{const txt=`Mi perfil IkigaIA: ${p.n}\n${other?"Mi situación: "+other+"\n":""}Charlas: ${talks.slice(0,4).map(t=>T[t][1]).join(", ")}\nPasos:\n- ${p.s.join("\n- ")}`;try{await navigator.clipboard.writeText(txt);e.target.textContent="Copiado"}catch(_){e.target.textContent="No se pudo copiar"}});
