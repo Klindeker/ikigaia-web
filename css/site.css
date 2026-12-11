@@ -408,3 +408,33 @@ a.rlink h3::after{content:" ↗";color:var(--teal);font-size:.8em}
 .dflow em{font-style:normal;font-size:12px;color:#a9cdd3;margin-left:4px}
 .dflow .arr{font-size:22px;color:#ffb79c}
 .dexp{text-align:center;font-size:13px;color:var(--soft);margin-top:6px}
+
+/* Calculadora */
+.calc h3{font-size:18px;margin:20px 0 10px}.calc h3:first-child{margin-top:0}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,40px)}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cres{position:sticky;top:90px;align-self:start}
+.cpair{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+.cpair input{width:120px;min-height:44px;font:inherit;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 140px 52px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.crow input{accent-color:var(--sun);width:100%}
+.crow output{font-weight:600;text-align:right}
+@media(max-width:560px){.crow{grid-template-columns:minmax(0,1fr) 52px}.crow input{grid-column:1/-1;grid-row:2}}
+.cradios{display:grid;gap:8px}
+.cradio{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.cradio:has(input:checked){border-color:var(--sun);background:var(--peach)}
+.cradio input{accent-color:var(--sun)}
+.ckpis{display:grid;gap:10px}
+.ckpis div{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ckpis .net{background:var(--peach);border-color:var(--peach)}
+.ckpis b{display:block;font-family:Sora,sans-serif;font-size:24px;line-height:1.1;margin-top:4px}
+.ckpis em{display:block;font-style:normal;font-size:13px;color:var(--soft)}
+.ckpis small{display:block;color:var(--soft);font-size:12px;margin-top:4px}
+.cbars{margin-top:14px;display:grid;gap:8px}
+.cbar{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
+.cbar i{display:block;height:16px;border-radius:999px}
+.cbar b{text-align:right}
+.cassume{margin-top:18px;font-size:14px;color:var(--soft)}
+.cassume summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:40px}
+.cassume p{margin-top:8px}
+#cmail .orow input[type=text]{flex:1 1 10em}
