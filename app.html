@@ -49,13 +49,31 @@
 </div>
 <h2 class="subh">Tu siguiente paso</h2>
 <div class="list" id="steps"></div>
+<h2 class="subh" id="mi-aprendizaje">Mi aprendizaje</h2>
+<p class="intro">Añade los cursos, vídeos, libros o podcasts que vas haciendo por tu cuenta. Quedan registrados por tema y nivel, y suman puntos a tu nivel.</p>
+<div class="card fcard"><form class="cform" id="mform" autocomplete="off">
+<div class="frow"><label for="m-t">Título</label><input id="m-t" type="text" required maxlength="140" placeholder="Ej.: Curso de prompts de Google"></div>
+<div class="frow"><label for="m-u">Enlace (opcional)</label><input id="m-u" type="text" inputmode="url" maxlength="400" placeholder="https://…"></div>
+<div class="mgrid">
+<div class="frow"><label for="m-tipo">Tipo</label><select id="m-tipo"><option>Curso</option><option>Vídeo</option><option>Artículo o libro</option><option>Podcast</option><option>Práctica propia</option></select></div>
+<div class="frow"><label for="m-tema">Tema</label><select id="m-tema"><option>Fundamentos de IA</option><option>Prompts y uso diario</option><option>IA generativa y herramientas</option><option>Datos y machine learning</option><option>Automatización y agentes</option><option>Ética y regulación</option><option>Liderazgo y negocio</option></select></div>
+<div class="frow"><label for="m-niv">Nivel</label><select id="m-niv"><option>Básico</option><option>Intermedio</option><option>Avanzado</option></select></div>
+<div class="frow"><label for="m-st">Estado</label><select id="m-st"><option value="started">Empezado</option><option value="done">Terminado</option></select></div>
+</div>
+<div class="frow"><label for="m-n">Qué he aprendido (opcional)</label><textarea id="m-n" rows="3" maxlength="600" placeholder="Una o dos ideas clave que te llevas."></textarea></div>
+<label class="mchk"><input type="checkbox" id="m-sug"> Sugerirlo a IkigaIA para recomendarlo a otras personas (enviamos solo el título, el enlace, el tema y el nivel)</label>
+<button class="btn" type="submit">Añadir a mi aprendizaje</button>
+<p class="mmsg" id="mmsg" role="status"></p>
+</form></div>
+<div id="mlist"></div>
+<p class="mbk"><button type="button" class="btn line" id="mexp">Descargar copia de seguridad</button> <label class="btn line" for="mimp">Restaurar copia</label><input type="file" id="mimp" accept="application/json" hidden></p>
 <div class="testcta"><div><b>¿Quieres que te acompañemos?</b><p>Primera sesión de orientación gratuita de 10 minutos: elegimos juntos tu ruta y seguimos tu avance.</p></div><a class="btn" href="https://calendar.app.google/4vXESbz1hK6KTVC2A" target="_blank" rel="noopener" data-goatcounter-click="reserva/app">Reservar sesión</a></div>
 <p class="appinst"><button type="button" class="btn line" data-install hidden>Instalar la app en este dispositivo</button></p>
 <details class="apphow"><summary>Cómo instalar la app</summary>
 <p><b>Android (Chrome):</b> pulsa «Instalar» en el aviso o en el menú ⋮ → «Instalar aplicación».</p>
 <p><b>iPhone (Safari):</b> pulsa Compartir y después «Añadir a pantalla de inicio».</p>
 <p><b>Ordenador:</b> pulsa el icono de instalar en la barra de direcciones de Chrome o Edge.</p>
-<p>Tu progreso se guarda solo en este dispositivo, sin registro. Cómo calculamos el nivel: test hecho y diagnóstico hecho, 1 punto cada uno; curso empezado, 1; curso terminado, 3; y preparación del diagnóstico de 50 o más, 2 puntos (4 si llega a 75).</p>
+<p>Tu progreso se guarda solo en este dispositivo, sin registro. Cómo calculamos el nivel: test hecho y diagnóstico hecho, 1 punto cada uno; curso empezado, 1; curso terminado, 3; recurso propio empezado, 1, y terminado, 2; y preparación del diagnóstico de 50 o más, 2 puntos (4 si llega a 75).</p>
 </details>
 </div></main>
 <script src="js/app.js" defer></script>

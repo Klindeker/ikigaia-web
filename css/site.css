@@ -482,3 +482,14 @@ a.rlink h3::after{content:" ↗";color:var(--teal);font-size:.8em}
 .is-app .mnav,.is-app .menu{}
 [hidden]{display:none!important}
 #steps a.item{text-decoration:none;color:inherit}#steps a.item h3{color:#14606f}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mchk{display:flex;gap:8px;align-items:flex-start;font-size:.9rem}.mchk input{margin-top:4px}
+.mmsg{min-height:1.2em;color:#14606f;font-weight:600;margin:0}
+.mtema{background:#fff;border:1px solid #dbe6e8;border-radius:14px;padding:10px 14px;margin:12px 0}
+.mtema summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}.mtema summary span{font-size:.85rem;color:#567}
+.mitem{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #edf2f3;padding:10px 0;align-items:center}
+.mitem h3{font-size:1rem;margin:.15em 0}.mitem p{margin:.2em 0;font-size:.9rem;color:#456}
+.mact{display:flex;flex-direction:column;gap:6px;flex:none}.mdel{background:none;border:0;color:#a33;font-size:.8rem;cursor:pointer}
+.mempty{color:#567}.mbk{text-align:center;margin:14px 0 24px}
+@media(max-width:520px){.mgrid{grid-template-columns:1fr}.mitem{flex-direction:column;align-items:flex-start}.mact{flex-direction:row}}
+.mchk input{width:20px;height:20px;flex:none;accent-color:#ff6b3d;appearance:auto;-webkit-appearance:checkbox}

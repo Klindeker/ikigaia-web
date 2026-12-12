@@ -5,7 +5,8 @@ function get(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v
 var R=get("ikigaia-ruta-v1",{c:{},rec:[],perfil:""}),H=get("ikigaia-diag-v1",[]);
 var last=H.length?H[H.length-1]:null;
 var started=0,done=0;for(var k in (R.c||{})){if(R.c[k]==="started")started++;else if(R.c[k]==="done")done++}
-var pts=(R.perfil?1:0)+(last?1:0)+started+done*3+(last&&last.p>=50?2:0)+(last&&last.p>=75?2:0);
+var M=get("ikigaia-mis-v1",[]);var mS=0,mD=0;M.forEach(function(m){if(m.st==="done")mD++;else mS++});
+var pts=mS+mD*2+(R.perfil?1:0)+(last?1:0)+started+done*3+(last&&last.p>=50?2:0)+(last&&last.p>=75?2:0);
 var L=[[0,"Curioso","Empieza por el test: en 2 minutos sabrás por dónde ir."],[1,"Explorador","Ya has dado el primer paso. Empieza un curso de tu ruta."],[4,"Aprendiz","Vas cogiendo ritmo. Termina un curso y repite el diagnóstico."],[8,"Usuario avanzado","Usas la IA con método. Sigue sumando cursos y practica en tu trabajo."],[14,"Experto en IA","La IA juega a tu favor. Ayuda a otros o da el salto a liderar proyectos."]];
 var i=0;for(var j=0;j<L.length;j++){if(pts>=L[j][0])i=j}
 var next=L[i+1],pct=next?Math.round((pts-L[i][0])/(next[0]-L[i][0])*100):100;
@@ -16,7 +17,7 @@ $("lvbar").style.width=pct+"%";$("lvbar").parentNode.setAttribute("aria-valuenow
 $("lvnext").textContent=next?("Te faltan "+(next[0]-pts)+" puntos para «"+next[1]+"»"):"Has llegado al nivel máximo";
 $("st-test").textContent=R.perfil?R.perfil:"Sin hacer";
 $("st-diag").textContent=last?("Exposición real "+last.n+"/100"):"Sin hacer";
-$("st-cursos").textContent=done+" terminados · "+started+" empezados";
+$("st-cursos").textContent=(done+mD)+" terminados · "+(started+mS)+" empezados";
 var steps=[];
 if(!R.perfil)steps.push(["test","Haz el test (2 min)","Conoce tu perfil y recibe cursos gratuitos recomendados."]);
 if(!last)steps.push(["diagnostico","Haz el diagnóstico (3 min)","Mide cuánto te afecta la IA y cómo lo reduce la formación."]);
@@ -25,4 +26,34 @@ if(started+done===0)steps.push(["aprende#mi-ruta","Empieza tu primer curso","Eli
 else if(started>0)steps.push(["aprende#mi-ruta","Termina un curso empezado","Cada curso terminado suma 3 puntos."]);
 steps.push(["aprende#prompts","Practica tu primer prompt","Seis pasos para mejorar tus resultados con cualquier herramienta de IA."]);
 $("steps").innerHTML=steps.slice(0,3).map(function(s){return'<a class="item" href="'+s[0].replace(/^([a-z]+)/,"$1.html")+'"><h3>'+s[1]+'</h3><p>'+s[2]+'</p></a>'}).join("");
+
+/* Mi aprendizaje: recursos añadidos por la persona */
+var MK="ikigaia-mis-v1",W3F="14d08db5-c3b8-4e7e-ab9b-5f097a81cf48";
+function saveM(){try{localStorage.setItem(MK,JSON.stringify(M))}catch(_){}}
+function esc(t){return String(t||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function okUrl(u){return /^https?:\/\/[^\s]+$/i.test(u)}
+function track(p,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:t,event:true})}catch(_){}}
+function render(){
+ var box=$("mlist");if(!M.length){box.innerHTML='<p class="mempty">Aún no has añadido nada. Empieza por el último vídeo o curso que te haya gustado.</p>';return}
+ var by={};M.forEach(function(m,i){(by[m.tema]=by[m.tema]||[]).push([m,i])});
+ box.innerHTML=Object.keys(by).sort().map(function(t){var it=by[t],d=it.filter(function(x){return x[0].st==="done"}).length;
+  return'<details class="mtema" open><summary><b>'+esc(t)+'</b><span>'+d+' de '+it.length+' terminados</span></summary>'+it.map(function(x){var m=x[0],i=x[1];
+   var title=m.u&&okUrl(m.u)?'<a href="'+esc(m.u)+'" target="_blank" rel="noopener">'+esc(m.t)+'</a>':esc(m.t);
+   return'<div class="mitem"><div><span class="kind">'+esc(m.tipo)+' · '+esc(m.niv)+' · '+esc(m.d)+'</span><h3>'+title+'</h3>'+(m.n?'<p>'+esc(m.n)+'</p>':'')+'</div><div class="mact"><button type="button" class="rbtn'+(m.st==="done"?" on":"")+'" data-i="'+i+'" data-a="t">'+(m.st==="done"?"✓ Terminado":"Marcar terminado")+'</button><button type="button" class="mdel" data-i="'+i+'" data-a="d" aria-label="Eliminar '+esc(m.t)+'">Eliminar</button></div></div>'}).join("")+'</details>'}).join("");
+}
+render();
+$("mform").addEventListener("submit",function(e){e.preventDefault();
+ var u=$("m-u").value.trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;if(u&&!okUrl(u)){$("mmsg").textContent="Revisa el enlace: debe empezar por https://";return}
+ var m={t:$("m-t").value.trim(),u:u,tipo:$("m-tipo").value,tema:$("m-tema").value,niv:$("m-niv").value,st:$("m-st").value,n:$("m-n").value.trim(),d:new Date().toISOString().slice(0,10)};
+ if(!m.t)return;M.push(m);saveM();render();track("app/aprendizaje/"+m.st,"Mi aprendizaje: añadido");
+ var msg="Añadido a tu aprendizaje.";
+ if($("m-sug").checked){fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:W3F,subject:"Sugerencia de recurso desde la app IkigaIA",from_name:"App IkigaIA",titulo:m.t,enlace:m.u||"(sin enlace)",tipo:m.tipo,tema:m.tema,nivel:m.niv})}).then(function(r){$("mmsg").textContent=msg+(r.ok?" ¡Gracias por la sugerencia!":" No hemos podido enviar la sugerencia; inténtalo más tarde.")}).catch(function(){$("mmsg").textContent=msg+" No hemos podido enviar la sugerencia; inténtalo más tarde."});track("app/sugerencia","App: sugerencia de recurso")}
+ $("mmsg").textContent=msg;e.target.reset();setTimeout(function(){location.reload()},1600)});
+$("mlist").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;var i=+b.dataset.i;
+ if(b.dataset.a==="t"){M[i].st=M[i].st==="done"?"started":"done";saveM();location.reload()}
+ else if(b.dataset.a==="d"){if(b.dataset.c){M.splice(i,1);saveM();location.reload()}else{b.dataset.c="1";b.textContent="¿Seguro? Pulsa otra vez"}}});
+$("mexp").addEventListener("click",function(){var data={v:1,fecha:new Date().toISOString(),ruta:get("ikigaia-ruta-v1",null),diag:get("ikigaia-diag-v1",[]),mis:M};
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="ikigaia-mi-progreso.json";document.body.appendChild(a);a.click();a.remove()});
+$("mimp").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||d.v!==1)throw 0;
+ if(d.ruta)localStorage.setItem("ikigaia-ruta-v1",JSON.stringify(d.ruta));if(Array.isArray(d.diag))localStorage.setItem("ikigaia-diag-v1",JSON.stringify(d.diag));if(Array.isArray(d.mis))localStorage.setItem(MK,JSON.stringify(d.mis));location.reload()}catch(_){$("mmsg").textContent="Ese archivo no es una copia de IkigaIA."}};r.readAsText(f)});
 })();
