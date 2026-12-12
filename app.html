@@ -35,6 +35,19 @@
 <details class="mnav"><summary aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><nav aria-label="Menú móvil"><a href="como-te-ayudamos.html">Para ti</a><a href="empresas.html">Para empresas</a><a href="organizaciones.html">Educación y entidades</a><a href="aprende.html">Aprende IA</a><a href="quienes-somos.html" aria-current="page">Quiénes somos</a><a class="btn" href="test.html">Haz el test</a></nav></details>
 </div></header>
 <main class="band appmain"><div class="wrap">
+<section id="welcome" class="welcome" hidden>
+<span class="kind">App IkigaIA</span>
+<h1>Descubre tu nivel en IA y tu ruta para aprender</h1>
+<p class="lede">Un único test de 2 minutos. Al terminar sabrás tu nivel y tu perfil, y te daremos una ruta de cursos gratuitos hecha para ti.</p>
+<a class="btn big" href="test.html?app=1" data-goatcounter-click="app/empezar-test">Empezar mi test</a>
+<ol class="wsteps">
+<li><b>Haces el test</b><span>6 preguntas sencillas, sin registro.</span></li>
+<li><b>Ves tu nivel y tu perfil</b><span>Dónde estás hoy con la IA.</span></li>
+<li><b>Recibes tu ruta</b><span>Cursos gratuitos recomendados según tu perfil, para avanzar paso a paso.</span></li>
+</ol>
+<p class="appinst"><button type="button" class="btn line" data-install hidden>Instalar la app en este dispositivo</button></p>
+</section>
+<section id="dash" hidden>
 <div class="lvcard">
 <span class="kind" id="lvnum">Nivel</span>
 <h1 id="lvname">Tu nivel en IA</h1>
@@ -43,10 +56,11 @@
 <small id="lvnext"></small>
 </div>
 <div class="lvstats">
-<a href="test.html"><b>Test</b><span id="st-test">Sin hacer</span></a>
-<a href="diagnostico.html"><b>Diagnóstico</b><span id="st-diag">Sin hacer</span></a>
+<a href="test.html?app=1"><b>Tu perfil</b><span id="st-test">Sin hacer</span></a>
 <a href="aprende.html#mi-ruta"><b>Mis cursos</b><span id="st-cursos">0 terminados</span></a>
 </div>
+<h2 class="subh">Tu ruta de aprendizaje</h2>
+<div class="list" id="ruta"></div>
 <h2 class="subh">Tu siguiente paso</h2>
 <div class="list" id="steps"></div>
 <h2 class="subh" id="mi-aprendizaje">Mi aprendizaje</h2>
@@ -75,6 +89,8 @@
 <p><b>Ordenador:</b> pulsa el icono de instalar en la barra de direcciones de Chrome o Edge.</p>
 <p>Tu progreso se guarda solo en este dispositivo, sin registro. Cómo calculamos el nivel: test hecho y diagnóstico hecho, 1 punto cada uno; curso empezado, 1; curso terminado, 3; recurso propio empezado, 1, y terminado, 2; y preparación del diagnóstico de 50 o más, 2 puntos (4 si llega a 75).</p>
 </details>
+<p class="mextra"><a href="test.html?app=1">Repetir el test</a> · <a href="diagnostico.html">Extra: mide cuánto te afecta la IA en tu puesto</a></p>
+</section>
 </div></main>
 <script src="js/app.js" defer></script>
 <footer class="foot"><div class="wrap">

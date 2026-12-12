@@ -11,17 +11,20 @@ var L=[[0,"Curioso","Empieza por el test: en 2 minutos sabrás por dónde ir."],
 var i=0;for(var j=0;j<L.length;j++){if(pts>=L[j][0])i=j}
 var next=L[i+1],pct=next?Math.round((pts-L[i][0])/(next[0]-L[i][0])*100):100;
 var $=function(id){return document.getElementById(id)};
+if(!R.perfil){$("welcome").hidden=false;return}
+$("dash").hidden=false;
+var CAT={eoai:["Elementos de la IA","https://www.elementsofai.com/es/"],ai4e:["IA para todos (Andrew Ng)","https://www.coursera.org/learn/ai-for-everyone-es"],dot:["Dot CSV (vídeos)","https://www.youtube.com/@DotCSV"],b3:["Redes neuronales (3Blue1Brown)","https://www.3blue1brown.com/topics/neural-networks"],ms:["Trabaja de forma más inteligente con IA (Microsoft Learn)","https://learn.microsoft.com/es-es/training/paths/craft-effective-prompts-copilot-microsoft-365/"],sepe:["Cursos gratuitos de Fundae (Digitalízate)","https://www.fundae.es/digitalizate"],afl:["AI Fluency (Anthropic Academy)","https://anthropic.skilljar.com/ai-fluency-framework-foundations"],lp:["Learn Prompting","https://learnprompting.org/es/docs/intro"],met:["Ejercicio: tu primer prompt con método","aprende.html#prompts"]};
+var LB={none:"Pendiente",started:"Empezado",done:"✓ Terminado"};
+$("ruta").innerHTML=(R.rec||[]).filter(function(k){return CAT[k]}).map(function(k,n){var st=(R.c||{})[k]||"none",ext=CAT[k][1].indexOf("http")===0;return'<a class="item rstep st-'+st+'" href="'+CAT[k][1]+'"'+(ext?' target="_blank" rel="noopener"':'')+'><span class="kind">Paso '+(n+1)+' · '+LB[st]+'</span><h3>'+CAT[k][0]+'</h3></a>'}).join("")+'<p class="mextra">Marca tu avance en <a href="aprende.html#mi-ruta">Mi ruta</a>.</p>';
 $("lvname").textContent=L[i][1];$("lvtip").textContent=L[i][2];
 $("lvnum").textContent="Nivel "+(i+1)+" de "+L.length;
 $("lvbar").style.width=pct+"%";$("lvbar").parentNode.setAttribute("aria-valuenow",pct);
 $("lvnext").textContent=next?("Te faltan "+(next[0]-pts)+" puntos para «"+next[1]+"»"):"Has llegado al nivel máximo";
 $("st-test").textContent=R.perfil?R.perfil:"Sin hacer";
-$("st-diag").textContent=last?("Exposición real "+last.n+"/100"):"Sin hacer";
 $("st-cursos").textContent=(done+mD)+" terminados · "+(started+mS)+" empezados";
 var steps=[];
 if(!R.perfil)steps.push(["test","Haz el test (2 min)","Conoce tu perfil y recibe cursos gratuitos recomendados."]);
-if(!last)steps.push(["diagnostico","Haz el diagnóstico (3 min)","Mide cuánto te afecta la IA y cómo lo reduce la formación."]);
-else{var days=Math.floor((Date.now()-new Date(last.d).getTime())/864e5);if(days>=30)steps.push(["diagnostico","Vuelve a medir tu exposición","Han pasado "+days+" días desde tu último diagnóstico: comprueba cuánto has avanzado."])}
+if(last){var days=Math.floor((Date.now()-new Date(last.d).getTime())/864e5);if(days>=30)steps.push(["diagnostico","Vuelve a medir tu exposición","Han pasado "+days+" días desde tu último diagnóstico: comprueba cuánto has avanzado."])}
 if(started+done===0)steps.push(["aprende#mi-ruta","Empieza tu primer curso","Elige uno de tu ruta y márcalo como empezado."]);
 else if(started>0)steps.push(["aprende#mi-ruta","Termina un curso empezado","Cada curso terminado suma 3 puntos."]);
 steps.push(["aprende#prompts","Practica tu primer prompt","Seis pasos para mejorar tus resultados con cualquier herramienta de IA."]);
