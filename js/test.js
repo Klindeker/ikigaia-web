@@ -129,7 +129,7 @@ api:["Curso · Técnico · Inglés","Building with the Claude API (Anthropic Aca
 sepe:["Formación pública","Cursos gratuitos de Fundae (Digitalízate)","Cursos gratuitos para personas en desempleo y trabajadores en activo.","Busca «inteligencia artificial»","https://www.fundae.es/digitalizate"]
 };
 const PC={exp:["met","cap","msgen","afl"],prof:["met","ms","afl","c101"],tec:["afl","msgen","hfa","biz"],lid:["biz","afl","smb","ms"]};
-if(window.IkCat)Object.keys(IkCat).forEach(k=>{const c=IkCat[k];C[k]=[c.k,c.n,c.d,c.dur,c.u]});
+if(window.IkCat)Object.keys(IkCat).forEach(k=>{const c=IkCat[k];C[k]=[c.k.replace(/ · (Inglés|Español)$/,""),c.n,c.d,(c.lang?"En "+IkLang[c.lang].toLowerCase()+" · ":"")+c.dur,c.u]});
 const usesGenAI=()=>{const builds=ans[2]===3;const named=/chat ?gpt|claude|copilot|gemini|\bia\b/i.test(other||"");return !builds||named};
 const coursesFor=key=>[...PC[key]];
 const T={

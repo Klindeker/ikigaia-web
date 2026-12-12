@@ -529,3 +529,5 @@ body.noscroll{overflow:hidden}
 .shbar{height:8px;background:#dde8ea;border-radius:99px;overflow:hidden;margin-bottom:8px}.shbar span{display:block;height:100%;background:#2e9d5b;transition:width .4s}
 .shmod{display:flex;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid #e6eef0;cursor:pointer}
 .shmod input{width:22px;height:22px;accent-color:#2e9d5b;flex:none}.shmod.on span{color:#1f6e3f;text-decoration:line-through;text-decoration-color:#9cc9ad}
+.lang{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:6px}
+.lang-es{background:#e3f4ea;color:#1f6e3f}.lang-en{background:#e6eefb;color:#2a4f8f}
