@@ -502,3 +502,6 @@ a.rlink h3::after{content:" ↗";color:var(--teal);font-size:.8em}
 .rstep{text-decoration:none;color:inherit}.rstep h3{color:#14606f;font-size:1.02rem}.rstep.st-done{opacity:.75}
 .mextra{text-align:center;font-size:.92rem;color:#567;margin:12px 0}
 .appback{background:#fff3ee;border:2px solid #ff6b3d;border-radius:16px;padding:16px;text-align:center;margin-bottom:18px}.appback p{margin:0 0 10px;font-weight:600}
+.pathbox{margin:32px auto 0;max-width:520px}.pathbox h2{margin:.2em 0}.pathbox p{color:#4d6a70}
+.pathsvg{margin:16px auto;max-width:420px}.pathsvg svg{width:100%;height:auto;display:block;font-family:inherit}
+.wsteps b{display:inline}.wsteps span{display:inline}
