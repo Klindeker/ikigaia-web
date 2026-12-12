@@ -98,9 +98,34 @@
 </details>
 <p class="mextra"><a href="test.html?app=1">Repetir el test</a> · <a href="diagnostico.html">Extra: mide cuánto te afecta la IA en tu puesto</a></p>
 </section>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t">
+<div class="sheetbox">
+<button type="button" class="pwax shx" id="shx" aria-label="Cerrar">×</button>
+<span class="kind" id="sh-k">Tu ruta</span>
+<h2 id="sh-t"></h2>
+<p id="sh-d"></p>
+<a class="btn big shopen" id="sh-open" href="#" target="_blank" rel="noopener">Abrir el curso</a>
+<p class="shnote">Se abre aparte. Cuando vuelvas, te preguntaremos qué tal.</p>
+<div class="shacts" id="sh-acts">
+<button type="button" class="btn line" data-st="started">Lo he empezado</button>
+<button type="button" class="btn line" data-st="done">✓ Lo he terminado</button>
+<button type="button" class="btn line" data-st="skip">Saltar este curso</button>
+</div>
+<form id="sh-skip" class="cform" hidden>
+<fieldset><legend>¿Por qué lo saltas?</legend>
+<label><input type="radio" name="why" value="Ya lo sé" required> Ya lo sé</label>
+<label><input type="radio" name="why" value="Demasiado básico"> Demasiado básico para mí</label>
+<label><input type="radio" name="why" value="Demasiado avanzado"> Demasiado avanzado</label>
+<label><input type="radio" name="why" value="No me interesa"> No me interesa ahora</label>
+<label><input type="radio" name="why" value="Otro"> Otro motivo</label>
+</fieldset>
+<input type="text" id="sh-why" maxlength="200" placeholder="Cuéntanos (opcional)">
+<button class="btn" type="submit">Saltar y seguir</button>
+</form>
+</div></div>
 </div></main>
-<script src="js/path.js?v=6" defer></script>
-<script src="js/app.js?v=6" defer></script>
+<script src="js/path.js?v=7" defer></script>
+<script src="js/app.js?v=7" defer></script>
 <footer class="foot"><div class="wrap">
 <span>© 2026 IkigaIA · Orientación y acompañamiento profesional en IA · <a href="mailto:contacto@ikigaia.es">contacto@ikigaia.es</a></span>
 <nav aria-label="Legal"><a href="charlas.html">Charlas y talleres</a><a href="articulos.html">Artículos</a><a href="app.html">App</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a></nav>

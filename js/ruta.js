@@ -12,9 +12,12 @@ ms:{n:"Trabaja de forma más inteligente con IA (Microsoft Learn)",u:"https://le
 sepe:{n:"Cursos gratuitos de Fundae (Digitalízate)",u:"https://www.fundae.es/digitalizate"},
 afl:{n:"AI Fluency (Anthropic Academy)",u:"https://anthropic.skilljar.com/ai-fluency-framework-foundations"},
 lp:{n:"Learn Prompting",u:"https://learnprompting.org/es/docs/intro"},
+biz:{n:"Transformación de su negocio con IA (Microsoft Learn)",u:"https://learn.microsoft.com/es-es/training/paths/transform-your-business-with-microsoft-ai/"},
+hfa:{n:"AI Agents Course (Hugging Face)",u:"https://huggingface.co/learn/agents-course/unit0/introduction"},
+api:{n:"Building with the Claude API (Anthropic Academy)",u:"https://anthropic.skilljar.com/claude-with-the-anthropic-api"},
 met:{n:"Tu primer prompt con método",u:"aprende.html#prompts"}
 };
-var LABEL={none:"Pendiente",started:"Empezado",done:"Terminado"};
+var LABEL={none:"Pendiente",started:"Empezado",done:"Terminado",skipped:"Saltado"};
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.c)return s}catch(_){}return{c:{},rec:[],perfil:""}}
 function save(s){s.t=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(_){}}
 var S=load();
@@ -29,7 +32,7 @@ function enhance(root){(root||document).querySelectorAll("a.rlink").forEach(func
  var w=document.createElement("div");w.className="rwrap";w.dataset.c=id;a.parentNode.insertBefore(w,a);w.appendChild(a);w.appendChild(ctl(id))});refresh()}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rbtn");if(!b)return;var id=b.dataset.c,v=b.dataset.v;set(id,(S.c[id]===v)?"none":v)});
 function refresh(){document.querySelectorAll(".rwrap").forEach(function(w){var st=S.c[w.dataset.c]||"none";w.classList.toggle("is-done",st==="done");w.querySelectorAll(".rbtn").forEach(function(b){var on=b.dataset.v===st;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")})});panel()}
-function summary(){var ids=mine(),d=0,s=0;ids.forEach(function(k){if(S.c[k]==="done")d++;else if(S.c[k]==="started")s++});return{ids:ids,d:d,s:s,n:ids.length}}
+function summary(){var ids=mine(),d=0,s=0;ids.forEach(function(k){if(S.c[k]==="done")d++;else if(S.c[k]==="started")s++});return{ids:ids,d:d,s:s,n:ids.filter(function(k){return S.c[k]!=="skipped"}).length}}
 function text(){var m=summary();var l=["Mi ruta IkigaIA"+(S.perfil?" · Perfil: "+S.perfil:""),"Progreso: "+m.d+" de "+m.n+" terminados, "+m.s+" empezados",""];m.ids.forEach(function(k){l.push("- "+CAT[k].n+": "+LABEL[S.c[k]||"none"])});return l.join("\n")}
 function panel(){var p=document.getElementById("mi-ruta-panel");if(!p)return;var m=summary();
  if(!m.n){p.innerHTML='<p class="rempty">Aún no tienes cursos en tu ruta. <a href="test.html">Haz el test</a> y te recomendamos los que encajan con tu perfil, o marca como «Empezado» cualquier curso de esta página.</p>';return}

@@ -123,11 +123,14 @@ ms:["Microsoft Learn · Español","Trabaja de forma más inteligente con IA (Mic
 afl:["Curso · Metodología","AI Fluency (Anthropic Academy)","Aprende a trabajar con ChatGPT, Claude o Copilot con un método: qué delegar, cómo describir la tarea, cómo evaluar la respuesta y cómo usarla con responsabilidad. Con ejercicios.","Gratis, con certificado · 3-4 h","https://anthropic.skilljar.com/ai-fluency-framework-foundations"],
 lp:["Guía · Español","Learn Prompting","Guía práctica para escribir prompts, de lo básico a técnicas avanzadas, con ejemplos que puedes copiar y probar.","Gratis · a tu ritmo","https://learnprompting.org/es/docs/intro"],
 met:["Ejercicio práctico · IkigaIA","Tu primer prompt con método","Seis pasos y un ejercicio para practicar hoy mismo con la herramienta que ya usas.","10 minutos · gratis","aprende.html#prompts"],
+biz:["Curso · Líderes · Español","Transformación de su negocio con IA (Microsoft Learn)","Para líderes: cómo definir una estrategia de IA, priorizar casos de uso y gestionar el cambio en la organización.","Gratis · con insignias","https://learn.microsoft.com/es-es/training/paths/transform-your-business-with-microsoft-ai/"],
+hfa:["Curso · Técnico · Inglés","AI Agents Course (Hugging Face)","Entiende, usa y construye agentes de IA paso a paso, con ejercicios prácticos y certificado gratuito.","Gratis, con certificado · 3-4 h por semana","https://huggingface.co/learn/agents-course/unit0/introduction"],
+api:["Curso · Técnico · Inglés","Building with the Claude API (Anthropic Academy)","Para perfiles técnicos: integra modelos de lenguaje en aplicaciones reales, con herramientas, RAG y agentes.","Gratis · requiere Python","https://anthropic.skilljar.com/claude-with-the-anthropic-api"],
 sepe:["Formación pública","Cursos gratuitos de Fundae (Digitalízate)","Cursos gratuitos para personas en desempleo y trabajadores en activo.","Busca «inteligencia artificial»","https://www.fundae.es/digitalizate"]
 };
-const PC={exp:["eoai","dot","sepe"],prof:["ai4e","ms","eoai"],tec:["ai4e","b3","dot"],lid:["ai4e","ms","eoai"]};
+const PC={exp:["eoai","dot","sepe"],prof:["ai4e","ms","eoai"],tec:["hfa","biz","api"],lid:["biz","afl","ms"]};
 const usesGenAI=()=>{const builds=ans[2]===3;const named=/chat ?gpt|claude|copilot|gemini|\bia\b/i.test(other||"");return !builds||named};
-const coursesFor=key=>{let l=[...PC[key]];if(usesGenAI())l=["met","afl","lp",...l.filter(c=>c!=="lp")].slice(0,5);return l};
+const coursesFor=key=>{let l=[...PC[key]];if(key==="tec"||key==="lid")return ["afl",...l.filter(c=>c!=="afl")].slice(0,4);if(usesGenAI())l=["met","afl","lp",...l.filter(c=>c!=="lp")].slice(0,5);return l};
 const T={
 piedras:["Charla","Las piedras del camino","De analista a director de IA: resiliencia, síndrome del impostor y cómo decidir qué haces con los obstáculos."],
 de1ax:["Taller interactivo","De 1 a X: crea tu equipo de IA","Montas un equipo de IA desde cero, descubres cada rol y puntúas con el Ikigai cuál encaja contigo."],
