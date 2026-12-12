@@ -128,9 +128,10 @@ hfa:["Curso · Técnico · Inglés","AI Agents Course (Hugging Face)","Entiende,
 api:["Curso · Técnico · Inglés","Building with the Claude API (Anthropic Academy)","Para perfiles técnicos: integra modelos de lenguaje en aplicaciones reales, con herramientas, RAG y agentes.","Gratis · requiere Python","https://anthropic.skilljar.com/claude-with-the-anthropic-api"],
 sepe:["Formación pública","Cursos gratuitos de Fundae (Digitalízate)","Cursos gratuitos para personas en desempleo y trabajadores en activo.","Busca «inteligencia artificial»","https://www.fundae.es/digitalizate"]
 };
-const PC={exp:["eoai","dot","sepe"],prof:["ai4e","ms","eoai"],tec:["hfa","biz","api"],lid:["biz","afl","ms"]};
+const PC={exp:["met","cap","msgen","afl"],prof:["met","ms","afl","c101"],tec:["afl","msgen","hfa","biz"],lid:["biz","afl","smb","ms"]};
+if(window.IkCat)Object.keys(IkCat).forEach(k=>{const c=IkCat[k];C[k]=[c.k,c.n,c.d,c.dur,c.u]});
 const usesGenAI=()=>{const builds=ans[2]===3;const named=/chat ?gpt|claude|copilot|gemini|\bia\b/i.test(other||"");return !builds||named};
-const coursesFor=key=>{let l=[...PC[key]];if(key==="tec"||key==="lid")return ["afl",...l.filter(c=>c!=="afl")].slice(0,4);if(usesGenAI())l=["met","afl","lp",...l.filter(c=>c!=="lp")].slice(0,5);return l};
+const coursesFor=key=>[...PC[key]];
 const T={
 piedras:["Charla","Las piedras del camino","De analista a director de IA: resiliencia, síndrome del impostor y cómo decidir qué haces con los obstáculos."],
 de1ax:["Taller interactivo","De 1 a X: crea tu equipo de IA","Montas un equipo de IA desde cero, descubres cada rol y puntúas con el Ikigai cuál encaja contigo."],

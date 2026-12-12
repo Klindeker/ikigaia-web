@@ -524,3 +524,8 @@ body.noscroll{overflow:hidden}
 .plegend{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;color:#456;margin:4px 0 0}
 .lg::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid}
 .lg.done::before{background:#2e9d5b;border-color:#2e9d5b}.lg.started::before{background:#f5b50a;border-color:#f5b50a}.lg.now::before{background:#ff6b3d;border-color:#ff6b3d}.lg.next::before{background:#fff;border-color:#9fbfc5}
+.shmods{background:#f5f9fa;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.shmt{display:flex;justify-content:space-between;font-weight:700;margin:0 0 6px}.shmt span{color:#2e9d5b;font-size:.9rem}
+.shbar{height:8px;background:#dde8ea;border-radius:99px;overflow:hidden;margin-bottom:8px}.shbar span{display:block;height:100%;background:#2e9d5b;transition:width .4s}
+.shmod{display:flex;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid #e6eef0;cursor:pointer}
+.shmod input{width:22px;height:22px;accent-color:#2e9d5b;flex:none}.shmod.on span{color:#1f6e3f;text-decoration:line-through;text-decoration-color:#9cc9ad}

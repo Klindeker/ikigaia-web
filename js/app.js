@@ -6,7 +6,8 @@ var R=get("ikigaia-ruta-v1",{c:{},rec:[],perfil:""}),H=get("ikigaia-diag-v1",[])
 var last=H.length?H[H.length-1]:null;
 var started=0,done=0;for(var k in (R.c||{})){if(R.c[k]==="started")started++;else if(R.c[k]==="done")done++}
 var M=get("ikigaia-mis-v1",[]);var mS=0,mD=0;M.forEach(function(m){if(m.st==="done")mD++;else mS++});
-var pts=mS+mD*2+(R.perfil?1:0)+(last?1:0)+started+done*3+(last&&last.p>=50?2:0)+(last&&last.p>=75?2:0);
+var MD=0;var RM=R.m||{};for(var q in RM){(RM[q]||[]).forEach(function(x){if(x)MD++})}
+var pts=mS+mD*2+(R.perfil?1:0)+(last?1:0)+started+done*2+MD+(last&&last.p>=50?2:0)+(last&&last.p>=75?2:0);
 var L=[[0,"Curioso","Empieza por el test: en 2 minutos sabrás por dónde ir."],[1,"Explorador","Ya has dado el primer paso. Empieza un curso de tu ruta."],[4,"Aprendiz","Vas cogiendo ritmo. Termina un curso y repite el diagnóstico."],[8,"Usuario avanzado","Usas la IA con método. Sigue sumando cursos y practica en tu trabajo."],[14,"Experto en IA","La IA juega a tu favor. Ayuda a otros o da el salto a liderar proyectos."]];
 var i=0;for(var j=0;j<L.length;j++){if(pts>=L[j][0])i=j}
 var next=L[i+1],pct=next?Math.round((pts-L[i][0])/(next[0]-L[i][0])*100):100;
@@ -14,22 +15,34 @@ var $=function(id){return document.getElementById(id)};
 if(!R.perfil){$("welcome").hidden=false;return}
 $("dash").hidden=false;
 var CAT={biz:["Transformación de su negocio con IA (Microsoft Learn)","https://learn.microsoft.com/es-es/training/paths/transform-your-business-with-microsoft-ai/","Para líderes: cómo definir una estrategia de IA, priorizar casos de uso y gestionar el cambio en la organización."],hfa:["AI Agents Course (Hugging Face)","https://huggingface.co/learn/agents-course/unit0/introduction","Entiende, usa y construye agentes de IA paso a paso, con ejercicios prácticos y certificado gratuito."],api:["Building with the Claude API (Anthropic Academy)","https://anthropic.skilljar.com/claude-with-the-anthropic-api","Para perfiles técnicos: integra modelos de lenguaje en aplicaciones reales, con herramientas, RAG y agentes."],eoai:["Elementos de la IA","https://www.elementsofai.com/es/"],ai4e:["IA para todos (Andrew Ng)","https://www.coursera.org/learn/ai-for-everyone-es"],dot:["Dot CSV (vídeos)","https://www.youtube.com/@DotCSV"],b3:["Redes neuronales (3Blue1Brown)","https://www.3blue1brown.com/topics/neural-networks"],ms:["Trabaja de forma más inteligente con IA (Microsoft Learn)","https://learn.microsoft.com/es-es/training/paths/craft-effective-prompts-copilot-microsoft-365/"],sepe:["Cursos gratuitos de Fundae (Digitalízate)","https://www.fundae.es/digitalizate"],afl:["AI Fluency (Anthropic Academy)","https://anthropic.skilljar.com/ai-fluency-framework-foundations"],lp:["Learn Prompting","https://learnprompting.org/es/docs/intro"],met:["Ejercicio: tu primer prompt con método","aprende.html#prompts"]};
+if(window.IkCat)Object.keys(IkCat).forEach(function(k){CAT[k]=[IkCat[k].n,IkCat[k].u,IkCat[k].d]});
+function mods(k){return(window.IkCat&&IkCat[k]&&IkCat[k].mods)||[]}
+function mdone(k){return((R.m||{})[k]||[]).filter(Boolean).length}
+function mtxt(k){var n=mods(k).length;return n?(mdone(k)+"/"+n+" módulos"):""}
 var LB={none:"Pendiente",started:"Empezado",done:"✓ Terminado",skipped:"Saltado"};
 $("ruta").innerHTML=(R.rec||[]).filter(function(k){return CAT[k]}).map(function(k,n){var st=(R.c||{})[k]||"none";return'<button type="button" class="item rstep st-'+st+'" data-k="'+k+'"><span class="kind">Paso '+(n+1)+' · '+LB[st]+((R.skip||{})[k]?' ('+esc((R.skip||{})[k])+')':'')+'</span><h3>'+CAT[k][0]+'</h3><span class="rgo">Ver →</span></button>'}).join("");
-if(window.IkPath)IkPath.route($("mypath"),(R.rec||[]).filter(function(k){return CAT[k]}).map(function(k){return{name:CAT[k][0],st:(R.c||{})[k]||"none"}}));
+if(window.IkPath)IkPath.route($("mypath"),(R.rec||[]).filter(function(k){return CAT[k]}).map(function(k){return{name:(window.IkCat&&IkCat[k]&&IkCat[k].s)?IkCat[k].s+" ("+(CAT[k][0].match(/\(([^)]*)\)\s*$/)||[0,""])[1]+")":CAT[k][0],st:(R.c||{})[k]||"none",prog:mdone(k)?mtxt(k):""}}));
 var OK="ikigaia-open",cur=null;
 function saveR(){try{localStorage.setItem("ikigaia-ruta-v1",JSON.stringify(R))}catch(_){}}
 function sheet(k,back){cur=k;var c=CAT[k],st=(R.c||{})[k]||"none",ext=c[1].indexOf("http")===0;
  $("sh-k").textContent=back?"¿Qué tal te ha ido?":("Tu ruta · "+LB[st]);$("sh-t").textContent=c[0];$("sh-d").textContent=back?"Marca cómo vas para actualizar tu ruta y tu nivel.":(c[2]||"");
  var o=$("sh-open");o.href=c[1];if(ext){o.target="_blank";o.rel="noopener"}else{o.removeAttribute("target")}o.textContent=back?"Volver al curso":"Abrir el curso";
- document.querySelectorAll("#sh-acts button").forEach(function(b){var on=(b.dataset.st===st)||(b.dataset.st==="skip"&&st==="skipped");b.classList.toggle("on",on);b.classList.toggle("on-"+b.dataset.st,on);b.setAttribute("aria-pressed",on?"true":"false")});$("sh-skip").hidden=true;$("sh-acts").hidden=false;$("sheet").hidden=false;document.body.classList.add("noscroll")}
-function close(){$("sheet").hidden=true;document.body.classList.remove("noscroll")}
+ document.querySelectorAll("#sh-acts button").forEach(function(b){var on=(b.dataset.st===st)||(b.dataset.st==="skip"&&st==="skipped");b.classList.toggle("on",on);b.classList.toggle("on-"+b.dataset.st,on);b.setAttribute("aria-pressed",on?"true":"false")});renderMods(k);$("sh-skip").hidden=true;$("sh-acts").hidden=false;$("sheet").hidden=false;document.body.classList.add("noscroll")}
+var dirty=false;
+function renderMods(k){var ms=mods(k),box=$("sh-mods");if(!ms.length){box.hidden=true;return}box.hidden=false;var m=(R.m||{})[k]||[];
+ box.innerHTML='<p class="shmt">Módulos <span>'+mtxt(k)+'</span></p><div class="shbar"><span style="width:'+Math.round(mdone(k)/ms.length*100)+'%"></span></div>'+ms.map(function(t,i){return'<label class="shmod'+(m[i]?" on":"")+'"><input type="checkbox" data-mi="'+i+'"'+(m[i]?" checked":"")+'> <span>'+esc(t)+'</span></label>'}).join("")}
+function close(){$("sheet").hidden=true;document.body.classList.remove("noscroll");if(dirty)location.reload()}
+$("sh-mods").addEventListener("change",function(e){var c=e.target.closest("input[data-mi]");if(!c)return;var ms=mods(cur);R.m=R.m||{};var m=R.m[cur]||[];m[+c.dataset.mi]=c.checked;R.m[cur]=m;
+ var n=m.filter(Boolean).length;R.c=R.c||{};R.c[cur]=n===ms.length?"done":(n>0?"started":(R.c[cur]==="done"?"started":R.c[cur]||"none"));if(R.skip)delete R.skip[cur];saveR();dirty=true;
+ track("ruta/modulo/"+cur+"/"+c.dataset.mi,"Módulo "+(c.checked?"hecho":"desmarcado"));renderMods(cur);
+ var st=R.c[cur];document.querySelectorAll("#sh-acts button").forEach(function(b){var on=b.dataset.st===st;b.classList.toggle("on",on);b.classList.toggle("on-"+b.dataset.st,on)});
+ if(st==="done"){$("sh-k").textContent="¡Curso terminado!";$("sh-d").textContent="Has completado todos los módulos. Cierra para ver tu camino actualizado."}});
 $("ruta").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(b)sheet(b.dataset.k)});
 $("shx").onclick=close;$("sheet").addEventListener("click",function(e){if(e.target.id==="sheet")close()});
 $("sh-open").addEventListener("click",function(){try{localStorage.setItem(OK,JSON.stringify({k:cur,t:Date.now()}))}catch(_){}track("app/curso/abrir/"+cur,"App: abre curso")});
 $("sh-acts").addEventListener("click",function(e){var b=e.target.closest("button[data-st]");if(!b)return;var v=b.dataset.st;
  if(v==="skip"){$("sh-acts").hidden=true;$("sh-skip").hidden=false;return}
- R.c=R.c||{};R.c[cur]=v;if(R.skip)delete R.skip[cur];saveR();track("ruta/"+v+"/"+cur,"App: "+v);location.reload()});
+ R.c=R.c||{};R.c[cur]=v;if(v==="done"&&mods(cur).length){R.m=R.m||{};R.m[cur]=mods(cur).map(function(){return true})}if(R.skip)delete R.skip[cur];saveR();track("ruta/"+v+"/"+cur,"App: "+v);location.reload()});
 $("sh-skip").addEventListener("submit",function(e){e.preventDefault();var w=(e.target.querySelector("input[name=why]:checked")||{}).value||"Otro",x=$("sh-why").value.trim();
  R.c=R.c||{};R.skip=R.skip||{};R.c[cur]="skipped";R.skip[cur]=x?(w+": "+x):w;saveR();track("ruta/saltado/"+cur+"/"+w,"Saltado: "+w);location.reload()});
 function checkBack(){var o=null;try{o=JSON.parse(localStorage.getItem(OK)||"null")}catch(_){}if(!o||!CAT[o.k])return;if(Date.now()-o.t<4000)return;try{localStorage.removeItem(OK)}catch(_){}sheet(o.k,true)}

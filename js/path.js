@@ -40,7 +40,7 @@ function route(el,items){
  items.forEach(function(it,i){var st=it.st==="done"?"done":it.st==="skipped"?"skipped":it.st==="started"?"started":"next";
   if(!nowSet&&(st==="next"||st==="started")){nowSet=true;if(st==="next")st="now"}
   var nm=it.name,prov="",m=nm.match(/^(.*?)\s*\((.*)\)\s*$/);if(m){nm=m[1];prov=m[2]}
-  stops.push({num:i+1,l:"Paso "+(i+1)+(st==="started"?" · empezado":st==="done"?" · hecho":st==="skipped"?" · saltado":""),t:nm,s:prov,st:st})});
+  stops.push({num:i+1,l:"Paso "+(i+1)+(st==="started"?" · empezado":st==="done"?" · hecho":st==="skipped"?" · saltado":""),t:nm,s:(it.prog&&st!=="done"?it.prog+" · ":"")+prov,st:st})});
  render(el,stops,"Siguiente");
 }
 window.IkPath={example:example,route:route};

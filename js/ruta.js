@@ -17,6 +17,7 @@ hfa:{n:"AI Agents Course (Hugging Face)",u:"https://huggingface.co/learn/agents-
 api:{n:"Building with the Claude API (Anthropic Academy)",u:"https://anthropic.skilljar.com/claude-with-the-anthropic-api"},
 met:{n:"Tu primer prompt con método",u:"aprende.html#prompts"}
 };
+if(window.IkCat)Object.keys(IkCat).forEach(function(k){CAT[k]={n:IkCat[k].n,u:IkCat[k].u}});
 var LABEL={none:"Pendiente",started:"Empezado",done:"Terminado",skipped:"Saltado"};
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.c)return s}catch(_){}return{c:{},rec:[],perfil:""}}
 function save(s){s.t=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(_){}}
