@@ -11,3 +11,11 @@ smb:{lang:"en",s:"IA en pequeñas empresas",n:"AI Fluency for Small Businesses (
 biz:{lang:"es",s:"Transforma tu negocio",n:"Transformación de su negocio con IA (Microsoft Learn)",u:"https://learn.microsoft.com/es-es/training/paths/transform-your-business-with-microsoft-ai/",k:"Ruta gratuita · Líderes · Español",dur:"4 módulos cortos · gratis",d:"Para líderes: estrategia de IA, valor de negocio, IA responsable y cómo escalarla en la organización.",mods:["Herramientas y recursos de IA para la empresa","Crear valor empresarial con IA","Principios de IA responsable","Escalar la IA en la organización"]},
 hfa:{lang:"en",s:"Curso de agentes de IA",n:"AI Agents Course (Hugging Face)",u:"https://huggingface.co/learn/agents-course/unit0/introduction",k:"Curso gratuito · Técnico · Inglés",dur:"Por unidades · gratis, con certificado",d:"Entiende, usa y construye agentes de IA paso a paso, con ejercicios prácticos.",mods:["Unidad 0: bienvenida y preparación","Unidad 1: qué es un agente","Unidad 2: frameworks de agentes","Unidad 3: casos de uso","Proyecto final y certificado"]}
 };
+/* Rutas guardadas con cursos antiguos (de pago o largos): se cambian por sus equivalentes gratuitos y cortos. */
+window.IkMigrate=function(key){try{var s=JSON.parse(localStorage.getItem(key)||"null");if(!s||!Array.isArray(s.rec))return;
+ var MAP={ai4e:"msgen",eoai:"cap",dot:"c101",b3:"hfa",sepe:"ms",lp:"afl",api:"hfa"},out=[],ch=false;
+ s.rec.forEach(function(k){var n=MAP[k]||k;if(n!==k)ch=true;if(window.IkCat[n]&&out.indexOf(n)<0)out.push(n);else if(!window.IkCat[n])ch=true});
+ var R={"Explorador/a del camino":["met","cap","msgen","afl"],"Profesional en evolución":["met","ms","afl","c101"],"Técnico/a con vocación de líder":["afl","msgen","hfa","biz"],"Líder del cambio":["biz","afl","smb","ms"]};
+ if(ch&&R[s.perfil])out=R[s.perfil].slice();
+ if(ch){s.rec=out;s.c=s.c||{};Object.keys(MAP).forEach(function(k){if(s.c[k]&&!s.c[MAP[k]])s.c[MAP[k]]=s.c[k];delete s.c[k]});localStorage.setItem(key,JSON.stringify(s))}}catch(_){}};
+IkMigrate("ikigaia-ruta-v1");
