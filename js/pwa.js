@@ -1,7 +1,7 @@
 /* Registro de la app instalable y botón «Instalar la app». */
 (function(){
 "use strict";
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){});var had=!!navigator.serviceWorker.controller,done=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!done){done=true;location.reload()}})})}
 var standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 if(standalone){document.documentElement.classList.add("is-app");return}
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
