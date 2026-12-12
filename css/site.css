@@ -465,3 +465,20 @@ a.rlink h3::after{content:" ↗";color:var(--teal);font-size:.8em}
 .idelta{font-family:Sora,sans-serif;font-weight:700;color:#c8461c;text-align:right}
 @media(max-width:700px){.irow{grid-template-columns:minmax(0,1fr)}.ihls{grid-template-columns:minmax(0,1fr)}.idelta{text-align:left}}
 @media print{.top,.foot,.noprint,#crea .frow,#crea>button{display:none!important}body{background:#fff}.band{padding:0}.ireport{border:0}}
+/* App instalable */
+.pwabar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:12px;background:#fff;color:#123;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:12px 14px;max-width:560px;margin:0 auto}
+.pwabar img{border-radius:10px;flex:none}.pwabar div{flex:1;font-size:.9rem;line-height:1.3}.pwabar span{display:block;color:#456}
+.pwabar .btn{padding:.5em 1em}.pwax{background:none;border:0;font-size:1.6rem;line-height:1;cursor:pointer;color:#678;padding:0 4px}
+.appmain .wrap{max-width:720px}
+.lvcard{background:linear-gradient(135deg,#0e4d5c,#1f7484);color:#fff;border-radius:20px;padding:28px 24px;margin-bottom:18px}
+.lvcard .kind{color:#ffd2bf}.lvcard h1{margin:.2em 0;color:#fff}.lvcard p{color:#e6f2f4}
+.lvtrack{height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin:14px 0 6px}.lvtrack span{display:block;height:100%;width:0;background:#ff6b3d;border-radius:99px;transition:width .8s}
+.lvcard small{color:#e6f2f4}
+.lvstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.lvstats a{background:#fff;border:1px solid #dbe6e8;border-radius:14px;padding:12px;text-decoration:none;color:inherit}
+.lvstats b{display:block;font-size:.85rem;color:#14606f}.lvstats span{font-size:.85rem}
+.appinst{text-align:center;margin:18px 0}.apphow{margin-top:10px}.apphow summary{cursor:pointer;font-weight:600}
+@media(max-width:520px){.lvstats{grid-template-columns:1fr}}
+.is-app .mnav,.is-app .menu{}
+[hidden]{display:none!important}
+#steps a.item{text-decoration:none;color:inherit}#steps a.item h3{color:#14606f}
