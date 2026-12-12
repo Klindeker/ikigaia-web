@@ -16,12 +16,13 @@ $("dash").hidden=false;
 var CAT={biz:["Transformación de su negocio con IA (Microsoft Learn)","https://learn.microsoft.com/es-es/training/paths/transform-your-business-with-microsoft-ai/","Para líderes: cómo definir una estrategia de IA, priorizar casos de uso y gestionar el cambio en la organización."],hfa:["AI Agents Course (Hugging Face)","https://huggingface.co/learn/agents-course/unit0/introduction","Entiende, usa y construye agentes de IA paso a paso, con ejercicios prácticos y certificado gratuito."],api:["Building with the Claude API (Anthropic Academy)","https://anthropic.skilljar.com/claude-with-the-anthropic-api","Para perfiles técnicos: integra modelos de lenguaje en aplicaciones reales, con herramientas, RAG y agentes."],eoai:["Elementos de la IA","https://www.elementsofai.com/es/"],ai4e:["IA para todos (Andrew Ng)","https://www.coursera.org/learn/ai-for-everyone-es"],dot:["Dot CSV (vídeos)","https://www.youtube.com/@DotCSV"],b3:["Redes neuronales (3Blue1Brown)","https://www.3blue1brown.com/topics/neural-networks"],ms:["Trabaja de forma más inteligente con IA (Microsoft Learn)","https://learn.microsoft.com/es-es/training/paths/craft-effective-prompts-copilot-microsoft-365/"],sepe:["Cursos gratuitos de Fundae (Digitalízate)","https://www.fundae.es/digitalizate"],afl:["AI Fluency (Anthropic Academy)","https://anthropic.skilljar.com/ai-fluency-framework-foundations"],lp:["Learn Prompting","https://learnprompting.org/es/docs/intro"],met:["Ejercicio: tu primer prompt con método","aprende.html#prompts"]};
 var LB={none:"Pendiente",started:"Empezado",done:"✓ Terminado",skipped:"Saltado"};
 $("ruta").innerHTML=(R.rec||[]).filter(function(k){return CAT[k]}).map(function(k,n){var st=(R.c||{})[k]||"none";return'<button type="button" class="item rstep st-'+st+'" data-k="'+k+'"><span class="kind">Paso '+(n+1)+' · '+LB[st]+((R.skip||{})[k]?' ('+esc((R.skip||{})[k])+')':'')+'</span><h3>'+CAT[k][0]+'</h3><span class="rgo">Ver →</span></button>'}).join("");
+if(window.IkPath)IkPath.route($("mypath"),(R.rec||[]).filter(function(k){return CAT[k]}).map(function(k){return{name:CAT[k][0],st:(R.c||{})[k]||"none"}}));
 var OK="ikigaia-open",cur=null;
 function saveR(){try{localStorage.setItem("ikigaia-ruta-v1",JSON.stringify(R))}catch(_){}}
 function sheet(k,back){cur=k;var c=CAT[k],st=(R.c||{})[k]||"none",ext=c[1].indexOf("http")===0;
  $("sh-k").textContent=back?"¿Qué tal te ha ido?":("Tu ruta · "+LB[st]);$("sh-t").textContent=c[0];$("sh-d").textContent=back?"Marca cómo vas para actualizar tu ruta y tu nivel.":(c[2]||"");
  var o=$("sh-open");o.href=c[1];if(ext){o.target="_blank";o.rel="noopener"}else{o.removeAttribute("target")}o.textContent=back?"Volver al curso":"Abrir el curso";
- $("sh-skip").hidden=true;$("sh-acts").hidden=false;$("sheet").hidden=false;document.body.classList.add("noscroll")}
+ document.querySelectorAll("#sh-acts button").forEach(function(b){var on=(b.dataset.st===st)||(b.dataset.st==="skip"&&st==="skipped");b.classList.toggle("on",on);b.classList.toggle("on-"+b.dataset.st,on);b.setAttribute("aria-pressed",on?"true":"false")});$("sh-skip").hidden=true;$("sh-acts").hidden=false;$("sheet").hidden=false;document.body.classList.add("noscroll")}
 function close(){$("sheet").hidden=true;document.body.classList.remove("noscroll")}
 $("ruta").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(b)sheet(b.dataset.k)});
 $("shx").onclick=close;$("sheet").addEventListener("click",function(e){if(e.target.id==="sheet")close()});
@@ -34,7 +35,6 @@ $("sh-skip").addEventListener("submit",function(e){e.preventDefault();var w=(e.t
 function checkBack(){var o=null;try{o=JSON.parse(localStorage.getItem(OK)||"null")}catch(_){}if(!o||!CAT[o.k])return;if(Date.now()-o.t<4000)return;try{localStorage.removeItem(OK)}catch(_){}sheet(o.k,true)}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")checkBack()});
 window.addEventListener("pageshow",checkBack);setTimeout(checkBack,300);
-if(window.IkPath)IkPath.draw($("mypath"),i,false);
 $("lvname").textContent=L[i][1];$("lvtip").textContent=L[i][2];
 $("lvnum").textContent="Nivel "+(i+1)+" de "+L.length;
 $("lvbar").style.width=pct+"%";$("lvbar").parentNode.setAttribute("aria-valuenow",pct);
