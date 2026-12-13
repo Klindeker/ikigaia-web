@@ -27,7 +27,9 @@ $("ruta").innerHTML=(R.rec||[]).filter(function(k){return CAT[k]}).map(function(
 if(window.IkPath)IkPath.route($("mypath"),(R.rec||[]).filter(function(k){return CAT[k]}).map(function(k){return{name:(window.IkCat&&IkCat[k]&&IkCat[k].s)?IkCat[k].s+" ("+(CAT[k][0].match(/\(([^)]*)\)\s*$/)||[0,""])[1]+")":CAT[k][0],st:(R.c||{})[k]||"none",prog:mdone(k)?mtxt(k):"",lang:lang(k)}}));
 /* Premio: 3 cursos terminados = sesión de coaching gratuita */
 var GOAL=3,BOOK="https://calendar.app.google/4vXESbz1hK6KTVC2A",RK="ikigaia-reward-v1";
-var nDone=Object.keys(R.c||{}).filter(function(k){return R.c[k]==="done"&&window.IkCat&&IkCat[k]}).length;
+function hasQ(k){return !!(window.IkQuiz&&IkQuiz[k])}
+function verified(k){return !hasQ(k)||!!(R.q&&R.q[k]&&R.q[k].ok)}
+var nDone=Object.keys(R.c||{}).filter(function(k){return R.c[k]==="done"&&window.IkCat&&IkCat[k]&&verified(k)}).length;
 var RW=get(RK,{});
 function rewardCard(){var b=$("reward");if(!b)return;
  if(nDone>=GOAL){b.innerHTML='<div class="rwcard on">'+(window.IkMascot?IkMascot("happy"):"")+'<div><b>🎁 Tienes una sesión de coaching gratuita</b><p>Has terminado '+nDone+' cursos. Resérvala cuando quieras e indica que vienes por el premio de la app.</p><a class="btn" href="'+BOOK+'" target="_blank" rel="noopener" data-rw="book">Reservar mi sesión</a></div></div>'}
@@ -61,22 +63,38 @@ var CH=null;try{CH=JSON.parse(localStorage.getItem("ikigaia-cheer")||"null");loc
 if(nDone>=GOAL&&!RW.visto){RW.visto=new Date().toISOString();try{localStorage.setItem(RK,JSON.stringify(RW))}catch(_){}setTimeout(boom,500)}
 else if(CH&&CH.k&&Date.now()-CH.t<600000)setTimeout(function(){cheer(CH.k)},500);
 window.IkBoom=boom;
+function shuffle(x){for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=x[i];x[i]=x[j];x[j]=t}return x}
+function quizInvite(){var box=$("sh-mods");if(box.querySelector(".qinv"))return;box.insertAdjacentHTML("afterbegin",'<div class="shask qinv"><p>🎓 <b>¡Has completado todas las lecciones!</b><br>Haz el test final (4 preguntas) para terminar el curso y que cuente para tu sesión gratuita.</p><button type="button" class="btn" data-quiz="1">Hacer el test final</button></div>');box.scrollTop=0;var sb=document.querySelector(".sheetbox");if(sb)sb.scrollTop=0}
+function quiz(k){var Qs=IkQuiz[k],box=$("sh-quiz"),order=Qs.map(function(q){return shuffle(q.o.map(function(t,i){return i}))});
+ $("sh-mods").hidden=true;$("sh-acts").hidden=true;$("sh-skip").hidden=true;box.hidden=false;
+ box.innerHTML='<p class="shmt">Test final <span>Aprueba con '+IkQuizPass+' de '+Qs.length+'</span></p><form id="qf">'+Qs.map(function(q,i){return'<fieldset class="qq"><legend>'+(i+1)+'. '+esc(q.q)+'</legend>'+order[i].map(function(oi){return'<label><input type="radio" name="q'+i+'" value="'+oi+'" required> <span>'+esc(q.o[oi])+'</span></label>'}).join("")+'</fieldset>'}).join("")+'<button class="btn big" type="submit">Comprobar respuestas</button><button class="btn line" type="button" id="qback">Volver a las lecciones</button></form>';
+ var sb=document.querySelector(".sheetbox");if(sb)sb.scrollTop=0;track("ruta/test/inicio/"+k,"Test de curso iniciado");
+ $("qback").onclick=function(){box.hidden=true;$("sh-mods").hidden=false;$("sh-acts").hidden=false};
+ $("qf").onsubmit=function(e){e.preventDefault();var ok=0,res=Qs.map(function(q,i){var v=+e.target.querySelector("input[name=q"+i+"]:checked").value,g=v===q.a;if(g)ok++;return g});
+  var pass=ok>=IkQuizPass;R.q=R.q||{};R.q[k]={ok:pass||(R.q[k]&&R.q[k].ok)||false,s:ok,d:new Date().toISOString().slice(0,10),n:((R.q[k]&&R.q[k].n)||0)+1};
+  if(pass){R.c=R.c||{};var was=R.c[k]==="done";R.c[k]="done";R.m=R.m||{};R.m[k]=mods(k).map(function(){return true});if(R.skip)delete R.skip[k];saveR();if(!was||true)cheerFlag(k);track("ruta/test/aprobado/"+k,"Test de curso aprobado");
+   box.innerHTML='<div class="qres ok">'+(window.IkMascot?IkMascot("happy"):"")+'<h3>¡Aprobado! '+ok+' de '+Qs.length+'</h3><p>Curso terminado y verificado. Suma para tu sesión de coaching gratuita.</p><button type="button" class="btn big" id="qdone">Ver mi avance</button></div>';$("qdone").onclick=function(){location.reload()}}
+  else{saveR();track("ruta/test/suspendido/"+k,"Test de curso no superado");
+   box.innerHTML='<div class="qres">'+(window.IkMascot?IkMascot("talk"):"")+'<h3>'+ok+' de '+Qs.length+'. ¡Casi!</h3><p>Necesitas '+IkQuizPass+' aciertos. Repasa esto y vuelve a intentarlo:</p><ul class="qfix">'+Qs.map(function(q,i){return res[i]?"":'<li><b>'+esc(q.q)+'</b><br>'+esc(q.e)+'</li>'}).join("")+'</ul><button type="button" class="btn big" id="qagain">Intentarlo de nuevo</button><button type="button" class="btn line" id="qless">Repasar las lecciones</button></div>';
+   $("qagain").onclick=function(){quiz(k)};$("qless").onclick=function(){box.hidden=true;$("sh-mods").hidden=false;$("sh-acts").hidden=false}}
+  if(sb)sb.scrollTop=0}}
+document.addEventListener("click",function(e){if(e.target.closest("[data-quiz]")&&cur)quiz(cur)});
 var OK="ikigaia-open",cur=null;
 function saveR(){try{localStorage.setItem("ikigaia-ruta-v1",JSON.stringify(R))}catch(_){}}
 function sheet(k,back,li){cur=k;var c=CAT[k],st=(R.c||{})[k]||"none",ext=c[1].indexOf("http")===0;
  $("sh-k").textContent=back?"¿Qué tal te ha ido?":("Tu ruta · "+LB[st]+(lang(k)?" · En "+lang(k).toLowerCase():""));$("sh-t").textContent=c[0];$("sh-d").textContent=back?"Marca cómo vas para actualizar tu ruta y tu nivel.":(c[2]||"");
  var o=$("sh-open");o.href=c[1];if(ext){o.target="_blank";o.rel="noopener"}else{o.removeAttribute("target")}o.textContent="Abrir el curso completo";
- document.querySelectorAll("#sh-acts button").forEach(function(b){var on=(b.dataset.st===st)||(b.dataset.st==="skip"&&st==="skipped");b.classList.toggle("on",on);b.classList.toggle("on-"+b.dataset.st,on);b.setAttribute("aria-pressed",on?"true":"false")});renderMods(k,li);$("sh-skip").hidden=true;$("sh-acts").hidden=false;$("sheet").hidden=false;document.body.classList.add("noscroll")}
+ document.querySelectorAll("#sh-acts button").forEach(function(b){var on=(b.dataset.st===st)||(b.dataset.st==="skip"&&st==="skipped");b.classList.toggle("on",on);b.classList.toggle("on-"+b.dataset.st,on);b.setAttribute("aria-pressed",on?"true":"false")});renderMods(k,li);$("sh-quiz").hidden=true;$("sh-mods").hidden=!mods(k).length;$("sh-skip").hidden=true;$("sh-acts").hidden=false;if(hasQ(k)&&!verified(k)&&(st==="done"||mdone(k)===mods(k).length))quizInvite();$("sheet").hidden=false;document.body.classList.add("noscroll")}
 var dirty=false;
 function renderMods(k,li){var ms=mods(k),box=$("sh-mods");if(!ms.length){box.hidden=true;return}box.hidden=false;var m=(R.m||{})[k]||[],pc=Math.round(mdone(k)/ms.length*100);
  var ask=(li!=null&&ms[li]&&!m[li])?'<div class="shask"><p>¿Has terminado <b>«'+esc(ms[li].t)+'»</b>?</p><button type="button" class="btn" data-yes="'+li+'">Sí, marcar como hecha</button></div>':'';
  box.innerHTML=ask+'<p class="shmt">Progreso del curso <span>'+mtxt(k)+' · '+pc+'%</span></p><div class="shbar"><span style="width:'+pc+'%"></span></div><ol class="lessons">'+ms.map(function(x,i){var o=typeof x==="string"?{t:x}:x;return'<li class="shmod'+(m[i]?" on":"")+(li===i?" hl":"")+'"><input type="checkbox" id="mi'+i+'" data-mi="'+i+'"'+(m[i]?" checked":"")+' aria-label="Marcar «'+esc(o.t)+'» como hecha"><div><label for="mi'+i+'"><b>'+(i+1)+'. '+esc(o.t)+'</b></label>'+(o.d?'<p>'+esc(o.d)+'</p>':'')+(o.u?'<a href="'+esc(o.u)+'" target="_blank" rel="noopener" data-li="'+i+'">'+(o.u===CAT[k][1]?'Ir al curso ↗':'Abrir lección ↗')+'</a>':'')+'</div></li>'}).join("")+'</ol>';
  if(li!=null){var h=box.querySelector(".hl");if(h)setTimeout(function(){h.scrollIntoView({block:"center"})},50)}}
 function setMod(i,v){var ms=mods(cur),prev=(R.c||{})[cur];R.m=R.m||{};var m=R.m[cur]||[];m[i]=v;R.m[cur]=m;
- var n=m.filter(Boolean).length;R.c=R.c||{};R.c[cur]=n===ms.length?"done":(n>0?"started":(R.c[cur]==="done"?"started":R.c[cur]||"none"));if(R.skip)delete R.skip[cur];saveR();dirty=true;
+ var n=m.filter(Boolean).length;R.c=R.c||{};R.c[cur]=n===ms.length&&verified(cur)?"done":(n>0?"started":(R.c[cur]==="done"?"started":R.c[cur]||"none"));if(R.skip)delete R.skip[cur];saveR();dirty=true;
  if(R.c[cur]==="done"&&prev!=="done")cheerFlag(cur);track("ruta/leccion/"+cur+"/"+i,"Lección "+(v?"hecha":"desmarcada"));renderMods(cur);
  var st=R.c[cur];document.querySelectorAll("#sh-acts button").forEach(function(b){var on=b.dataset.st===st;b.classList.toggle("on",on);b.classList.toggle("on-"+b.dataset.st,on)});
- $("sh-k").textContent=st==="done"?"¡Curso terminado!":("Tu ruta · "+LB[st]);if(st==="done")$("sh-d").textContent="Has completado todas las lecciones. Cierra para ver tu camino actualizado."}
+ $("sh-k").textContent=st==="done"?"¡Curso terminado!":("Tu ruta · "+LB[st]);if(st==="done")$("sh-d").textContent="Has completado todas las lecciones. Cierra para ver tu camino actualizado.";if(m.filter(Boolean).length===ms.length&&!verified(cur))quizInvite()}
 function close(){$("sheet").hidden=true;document.body.classList.remove("noscroll");if(dirty)location.reload()}
 $("sh-mods").addEventListener("change",function(e){var c=e.target.closest("input[data-mi]");if(c)setMod(+c.dataset.mi,c.checked)});
 $("sh-mods").addEventListener("click",function(e){var y=e.target.closest("button[data-yes]");if(y){setMod(+y.dataset.yes,true);return}
@@ -86,6 +104,7 @@ $("shx").onclick=close;$("sheet").addEventListener("click",function(e){if(e.targ
 $("sh-open").addEventListener("click",function(){try{localStorage.setItem(OK,JSON.stringify({k:cur,t:Date.now()}))}catch(_){}track("app/curso/abrir/"+cur,"App: abre curso")});
 $("sh-acts").addEventListener("click",function(e){var b=e.target.closest("button[data-st]");if(!b)return;var v=b.dataset.st;
  if(v==="skip"){$("sh-acts").hidden=true;$("sh-skip").hidden=false;return}
+ if(v==="done"&&!verified(cur)){quiz(cur);return}
  R.c=R.c||{};if(v==="done"&&R.c[cur]!=="done")cheerFlag(cur);R.c[cur]=v;if(v==="done"&&mods(cur).length){R.m=R.m||{};R.m[cur]=mods(cur).map(function(){return true})}if(R.skip)delete R.skip[cur];saveR();track("ruta/"+v+"/"+cur,"App: "+v);location.reload()});
 $("sh-skip").addEventListener("submit",function(e){e.preventDefault();var w=(e.target.querySelector("input[name=why]:checked")||{}).value||"Otro",x=$("sh-why").value.trim();
  R.c=R.c||{};R.skip=R.skip||{};R.c[cur]="skipped";R.skip[cur]=x?(w+": "+x):w;saveR();track("ruta/saltado/"+cur+"/"+w,"Saltado: "+w);location.reload()});

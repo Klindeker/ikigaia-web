@@ -650,3 +650,10 @@ body.noscroll{overflow:hidden}
 .rwdots.big{justify-content:center}.rwdots.big span{width:36px;height:36px}
 .cheer .boomcard{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both, wiggle .5s ease-in-out .6s}
 @keyframes wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-2deg)}60%{transform:rotate(2deg)}}
+.shquiz{margin-bottom:14px}
+.qq{border:0;margin:0 0 14px;padding:12px;background:#f5f9fa;border-radius:14px}.qq legend{font-weight:700;padding:0;margin-bottom:8px;float:left;width:100%}
+.qq label{display:flex;gap:10px;align-items:flex-start;padding:8px;border:2px solid #dbe6e8;border-radius:12px;margin-top:8px;background:#fff;cursor:pointer;clear:both}
+.qq label:has(input:checked){border-color:#1f9bb3;background:#e8f6fa}.qq input{margin-top:3px;accent-color:#1f9bb3;width:18px;height:18px;flex:none}
+#qf .btn{width:100%;margin-top:8px}
+.qres{text-align:center;display:grid;gap:8px;justify-items:center}.qres .kiga{width:110px;height:94px}.qres h3{margin:0}.qres .btn{width:100%}
+.qfix{text-align:left;font-size:.9rem;color:#456;padding-left:18px}.qfix li{margin-bottom:8px}
