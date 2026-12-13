@@ -4,7 +4,7 @@
 var EX=[
  {l:"Nivel 1 · Curioso",t:"Test IkigaIA",s:"2 minutos"},
  {l:"Nivel 2 · Explorador",t:"Elementos de la IA",s:"Qué es y qué no es la IA"},
- {l:"Nivel 3 · Aprendiz",t:"Tu primer prompt",s:"+ Learn Prompting"},
+ {l:"Nivel 3 · Aprendiz",t:"Curso de prompts",s:"Interactivo · Español"},
  {l:"Nivel 4 · Usuario avanzado",t:"AI Fluency",s:"Trabajar con IA con método"},
  {l:"Nivel 5 · Experto en IA",t:"Liderar con IA",s:"Proyectos y equipos"}
 ];
