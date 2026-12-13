@@ -636,3 +636,17 @@ body.noscroll{overflow:hidden}
 .boomkiga .kiga{width:130px;height:110px}.boomcard .btn{width:100%}
 @keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 @media(max-width:420px){.rwcard{flex-direction:column;align-items:flex-start}}
+/* Celebración por curso: Kiga baila con gorro de fiesta y suben estrellas */
+.kiga.dance .k-body{transform-box:fill-box;transform-origin:50% 100%;animation:kdance 1s ease-in-out infinite}
+.kiga.dance .k-arm-l{animation:kwaveL .3s ease-in-out infinite alternate}.kiga.dance .k-arm-r{animation:kwaveR .3s ease-in-out infinite alternate .15s}
+.kiga.dance .k-notes text{animation:knote 1.4s ease-in-out infinite}.kiga.dance .k-notes text:nth-child(2){animation-delay:.4s}.kiga.dance .k-notes text:nth-child(3){animation-delay:.8s}
+.kiga.dance .k-hat{transform-box:fill-box;transform-origin:50% 100%;animation:khat 1s ease-in-out infinite}
+@keyframes kdance{0%,100%{transform:rotate(-10deg) translateX(-4px)}50%{transform:rotate(10deg) translateX(4px) translateY(-6px)}}
+@keyframes knote{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes khat{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.floaters{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.floaters span{position:absolute;bottom:-40px;animation:floatup 3.2s ease-in forwards}
+@keyframes floatup{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+.rwdots.big{justify-content:center}.rwdots.big span{width:36px;height:36px}
+.cheer .boomcard{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both, wiggle .5s ease-in-out .6s}
+@keyframes wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-2deg)}60%{transform:rotate(2deg)}}
