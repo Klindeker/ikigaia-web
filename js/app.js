@@ -6,7 +6,8 @@ var R=get("ikigaia-ruta-v1",{c:{},rec:[],perfil:""}),H=get("ikigaia-diag-v1",[])
 var last=H.length?H[H.length-1]:null;
 var started=0,done=0;for(var k in (R.c||{})){if(R.c[k]==="started")started++;else if(R.c[k]==="done")done++}
 var M=get("ikigaia-mis-v1",[]);var mS=0,mD=0;M.forEach(function(m){if(m.st==="done")mD++;else mS++});
-var MD=0;var RM=R.m||{};for(var q in RM){(RM[q]||[]).forEach(function(x){if(x)MD++})}
+if(window.IkCatV&&R.mv!==IkCatV){R.m={};Object.keys(R.c||{}).forEach(function(k){if(R.c[k]==="done"&&IkCat[k])R.m[k]=IkCat[k].mods.map(function(){return true})});R.mv=IkCatV;try{localStorage.setItem("ikigaia-ruta-v1",JSON.stringify(R))}catch(_){}}
+var MD=0;(R.rec||[]).forEach(function(k){var ms=(window.IkCat&&IkCat[k]&&IkCat[k].mods)||[];if(ms.length){var d=((R.m||{})[k]||[]).filter(Boolean).length;MD+=Math.round(d/ms.length*4)}})
 var pts=mS+mD*2+(R.perfil?1:0)+(last?1:0)+started+done*2+MD+(last&&last.p>=50?2:0)+(last&&last.p>=75?2:0);
 var L=[[0,"Curioso","Empieza por el test: en 2 minutos sabrás por dónde ir."],[1,"Explorador","Ya has dado el primer paso. Empieza un curso de tu ruta."],[4,"Aprendiz","Vas cogiendo ritmo. Termina un curso y repite el diagnóstico."],[8,"Usuario avanzado","Usas la IA con método. Sigue sumando cursos y practica en tu trabajo."],[14,"Experto en IA","La IA juega a tu favor. Ayuda a otros o da el salto a liderar proyectos."]];
 var i=0;for(var j=0;j<L.length;j++){if(pts>=L[j][0])i=j}
@@ -20,25 +21,30 @@ function lang(k){var l=window.IkCat&&IkCat[k]&&IkCat[k].lang;return l?IkLang[l]:
 function lbadge(k){var l=window.IkCat&&IkCat[k]&&IkCat[k].lang;return l?'<span class="lang lang-'+l+'">'+IkLang[l]+'</span>':""}
 function mods(k){return(window.IkCat&&IkCat[k]&&IkCat[k].mods)||[]}
 function mdone(k){return((R.m||{})[k]||[]).filter(Boolean).length}
-function mtxt(k){var n=mods(k).length;return n?(mdone(k)+"/"+n+" módulos"):""}
+function mtxt(k){var n=mods(k).length;return n?(mdone(k)+"/"+n+" lecciones"):""}
 var LB={none:"Pendiente",started:"Empezado",done:"✓ Terminado",skipped:"Saltado"};
 $("ruta").innerHTML=(R.rec||[]).filter(function(k){return CAT[k]}).map(function(k,n){var st=(R.c||{})[k]||"none";return'<button type="button" class="item rstep st-'+st+'" data-k="'+k+'"><span class="kind">Paso '+(n+1)+' · '+LB[st]+((R.skip||{})[k]?' ('+esc((R.skip||{})[k])+')':'')+'</span><h3>'+CAT[k][0]+'</h3>'+lbadge(k)+'<span class="rgo">Ver →</span></button>'}).join("");
 if(window.IkPath)IkPath.route($("mypath"),(R.rec||[]).filter(function(k){return CAT[k]}).map(function(k){return{name:(window.IkCat&&IkCat[k]&&IkCat[k].s)?IkCat[k].s+" ("+(CAT[k][0].match(/\(([^)]*)\)\s*$/)||[0,""])[1]+")":CAT[k][0],st:(R.c||{})[k]||"none",prog:mdone(k)?mtxt(k):"",lang:lang(k)}}));
 var OK="ikigaia-open",cur=null;
 function saveR(){try{localStorage.setItem("ikigaia-ruta-v1",JSON.stringify(R))}catch(_){}}
-function sheet(k,back){cur=k;var c=CAT[k],st=(R.c||{})[k]||"none",ext=c[1].indexOf("http")===0;
+function sheet(k,back,li){cur=k;var c=CAT[k],st=(R.c||{})[k]||"none",ext=c[1].indexOf("http")===0;
  $("sh-k").textContent=back?"¿Qué tal te ha ido?":("Tu ruta · "+LB[st]+(lang(k)?" · En "+lang(k).toLowerCase():""));$("sh-t").textContent=c[0];$("sh-d").textContent=back?"Marca cómo vas para actualizar tu ruta y tu nivel.":(c[2]||"");
- var o=$("sh-open");o.href=c[1];if(ext){o.target="_blank";o.rel="noopener"}else{o.removeAttribute("target")}o.textContent=back?"Volver al curso":"Abrir el curso";
- document.querySelectorAll("#sh-acts button").forEach(function(b){var on=(b.dataset.st===st)||(b.dataset.st==="skip"&&st==="skipped");b.classList.toggle("on",on);b.classList.toggle("on-"+b.dataset.st,on);b.setAttribute("aria-pressed",on?"true":"false")});renderMods(k);$("sh-skip").hidden=true;$("sh-acts").hidden=false;$("sheet").hidden=false;document.body.classList.add("noscroll")}
+ var o=$("sh-open");o.href=c[1];if(ext){o.target="_blank";o.rel="noopener"}else{o.removeAttribute("target")}o.textContent="Abrir el curso completo";
+ document.querySelectorAll("#sh-acts button").forEach(function(b){var on=(b.dataset.st===st)||(b.dataset.st==="skip"&&st==="skipped");b.classList.toggle("on",on);b.classList.toggle("on-"+b.dataset.st,on);b.setAttribute("aria-pressed",on?"true":"false")});renderMods(k,li);$("sh-skip").hidden=true;$("sh-acts").hidden=false;$("sheet").hidden=false;document.body.classList.add("noscroll")}
 var dirty=false;
-function renderMods(k){var ms=mods(k),box=$("sh-mods");if(!ms.length){box.hidden=true;return}box.hidden=false;var m=(R.m||{})[k]||[];
- box.innerHTML='<p class="shmt">Módulos <span>'+mtxt(k)+'</span></p><div class="shbar"><span style="width:'+Math.round(mdone(k)/ms.length*100)+'%"></span></div>'+ms.map(function(t,i){return'<label class="shmod'+(m[i]?" on":"")+'"><input type="checkbox" data-mi="'+i+'"'+(m[i]?" checked":"")+'> <span>'+esc(t)+'</span></label>'}).join("")}
-function close(){$("sheet").hidden=true;document.body.classList.remove("noscroll");if(dirty)location.reload()}
-$("sh-mods").addEventListener("change",function(e){var c=e.target.closest("input[data-mi]");if(!c)return;var ms=mods(cur);R.m=R.m||{};var m=R.m[cur]||[];m[+c.dataset.mi]=c.checked;R.m[cur]=m;
+function renderMods(k,li){var ms=mods(k),box=$("sh-mods");if(!ms.length){box.hidden=true;return}box.hidden=false;var m=(R.m||{})[k]||[],pc=Math.round(mdone(k)/ms.length*100);
+ var ask=(li!=null&&ms[li]&&!m[li])?'<div class="shask"><p>¿Has terminado <b>«'+esc(ms[li].t)+'»</b>?</p><button type="button" class="btn" data-yes="'+li+'">Sí, marcar como hecha</button></div>':'';
+ box.innerHTML=ask+'<p class="shmt">Progreso del curso <span>'+mtxt(k)+' · '+pc+'%</span></p><div class="shbar"><span style="width:'+pc+'%"></span></div><ol class="lessons">'+ms.map(function(x,i){var o=typeof x==="string"?{t:x}:x;return'<li class="shmod'+(m[i]?" on":"")+(li===i?" hl":"")+'"><input type="checkbox" id="mi'+i+'" data-mi="'+i+'"'+(m[i]?" checked":"")+' aria-label="Marcar «'+esc(o.t)+'» como hecha"><div><label for="mi'+i+'"><b>'+(i+1)+'. '+esc(o.t)+'</b></label>'+(o.d?'<p>'+esc(o.d)+'</p>':'')+(o.u?'<a href="'+esc(o.u)+'" target="_blank" rel="noopener" data-li="'+i+'">Abrir lección ↗</a>':'')+'</div></li>'}).join("")+'</ol>';
+ if(li!=null){var h=box.querySelector(".hl");if(h)setTimeout(function(){h.scrollIntoView({block:"center"})},50)}}
+function setMod(i,v){var ms=mods(cur);R.m=R.m||{};var m=R.m[cur]||[];m[i]=v;R.m[cur]=m;
  var n=m.filter(Boolean).length;R.c=R.c||{};R.c[cur]=n===ms.length?"done":(n>0?"started":(R.c[cur]==="done"?"started":R.c[cur]||"none"));if(R.skip)delete R.skip[cur];saveR();dirty=true;
- track("ruta/modulo/"+cur+"/"+c.dataset.mi,"Módulo "+(c.checked?"hecho":"desmarcado"));renderMods(cur);
+ track("ruta/leccion/"+cur+"/"+i,"Lección "+(v?"hecha":"desmarcada"));renderMods(cur);
  var st=R.c[cur];document.querySelectorAll("#sh-acts button").forEach(function(b){var on=b.dataset.st===st;b.classList.toggle("on",on);b.classList.toggle("on-"+b.dataset.st,on)});
- if(st==="done"){$("sh-k").textContent="¡Curso terminado!";$("sh-d").textContent="Has completado todos los módulos. Cierra para ver tu camino actualizado."}});
+ $("sh-k").textContent=st==="done"?"¡Curso terminado!":("Tu ruta · "+LB[st]);if(st==="done")$("sh-d").textContent="Has completado todas las lecciones. Cierra para ver tu camino actualizado."}
+function close(){$("sheet").hidden=true;document.body.classList.remove("noscroll");if(dirty)location.reload()}
+$("sh-mods").addEventListener("change",function(e){var c=e.target.closest("input[data-mi]");if(c)setMod(+c.dataset.mi,c.checked)});
+$("sh-mods").addEventListener("click",function(e){var y=e.target.closest("button[data-yes]");if(y){setMod(+y.dataset.yes,true);return}
+ var l=e.target.closest("a[data-li]");if(l){try{localStorage.setItem(OK,JSON.stringify({k:cur,li:+l.dataset.li,t:Date.now()}))}catch(_){}track("app/leccion/abrir/"+cur+"/"+l.dataset.li,"App: abre lección")}});
 $("ruta").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(b)sheet(b.dataset.k)});
 $("shx").onclick=close;$("sheet").addEventListener("click",function(e){if(e.target.id==="sheet")close()});
 $("sh-open").addEventListener("click",function(){try{localStorage.setItem(OK,JSON.stringify({k:cur,t:Date.now()}))}catch(_){}track("app/curso/abrir/"+cur,"App: abre curso")});
@@ -47,7 +53,7 @@ $("sh-acts").addEventListener("click",function(e){var b=e.target.closest("button
  R.c=R.c||{};R.c[cur]=v;if(v==="done"&&mods(cur).length){R.m=R.m||{};R.m[cur]=mods(cur).map(function(){return true})}if(R.skip)delete R.skip[cur];saveR();track("ruta/"+v+"/"+cur,"App: "+v);location.reload()});
 $("sh-skip").addEventListener("submit",function(e){e.preventDefault();var w=(e.target.querySelector("input[name=why]:checked")||{}).value||"Otro",x=$("sh-why").value.trim();
  R.c=R.c||{};R.skip=R.skip||{};R.c[cur]="skipped";R.skip[cur]=x?(w+": "+x):w;saveR();track("ruta/saltado/"+cur+"/"+w,"Saltado: "+w);location.reload()});
-function checkBack(){var o=null;try{o=JSON.parse(localStorage.getItem(OK)||"null")}catch(_){}if(!o||!CAT[o.k])return;if(Date.now()-o.t<4000)return;try{localStorage.removeItem(OK)}catch(_){}sheet(o.k,true)}
+function checkBack(){var o=null;try{o=JSON.parse(localStorage.getItem(OK)||"null")}catch(_){}if(!o||!CAT[o.k])return;if(Date.now()-o.t<4000)return;try{localStorage.removeItem(OK)}catch(_){}sheet(o.k,true,o.li)}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")checkBack()});
 window.addEventListener("pageshow",checkBack);setTimeout(checkBack,300);
 $("lvname").textContent=L[i][1];$("lvtip").textContent=L[i][2];
