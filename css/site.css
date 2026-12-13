@@ -603,3 +603,36 @@ body.noscroll{overflow:hidden}
  .qgo{padding:.85em}
  #quiz .other .orow{flex-direction:column}
 }
+/* Kiga en movimiento */
+.kiga{overflow:visible}
+.kiga .k-body{transform-box:fill-box;transform-origin:50% 100%;animation:kwob 3.2s ease-in-out infinite}
+.kiga .k-sprout{transform-box:fill-box;transform-origin:30% 100%;animation:ksway 2.4s ease-in-out infinite}
+.kiga .k-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:kblink 4.5s infinite}
+.kiga.happy .k-eyes{animation:none}
+.kiga.happy .k-body{animation:khop .9s ease-in-out infinite}
+.kiga .k-arm{transform-box:fill-box}
+.kiga .k-arm-l{transform-origin:100% 100%}.kiga .k-arm-r{transform-origin:0% 100%}
+.kiga.happy .k-arm-l{animation:kwaveL .45s ease-in-out infinite alternate}.kiga.happy .k-arm-r{animation:kwaveR .45s ease-in-out infinite alternate}
+.kiga .k-spark{animation:kspark 1.2s ease-in-out infinite}
+@keyframes kwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes ksway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+@keyframes kblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes khop{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.06,.94)}50%{transform:translateY(-12px) scale(.97,1.04)}80%{transform:translateY(0) scale(1.04,.96)}}
+@keyframes kwaveL{from{transform:rotate(0)}to{transform:rotate(25deg)}}@keyframes kwaveR{from{transform:rotate(0)}to{transform:rotate(-25deg)}}
+@keyframes kspark{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+.kiga{animation:none!important}
+@media (prefers-reduced-motion:reduce){.kiga *{animation:none!important}}
+/* Premio */
+.rwcard{display:flex;gap:12px;align-items:center;background:#fff;border:2px dashed #ffb547;border-radius:18px;padding:14px;margin:16px 0}
+.rwcard b{display:block;color:#0e4d5c}.rwcard p{margin:4px 0 8px;font-size:.9rem;color:#456}
+.rwcard.on{border:3px solid #ff6b3d;background:linear-gradient(135deg,#fff7ec,#ffe9df)}.rwcard.on .kiga{width:84px;height:72px;flex:none}
+.rwdots{display:flex;gap:6px;align-items:center;flex:none}.rwdots span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:#eef3f4;color:#567;border:2px solid #d5e1e4}
+.rwdots span.on{background:#2e9d5b;border-color:#2e9d5b;color:#fff}.rwdots .gift{background:none;border:0;font-size:1.5rem;width:auto;animation:gift 1.6s ease-in-out infinite}
+@keyframes gift{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(0)}}
+.boom{position:fixed;inset:0;z-index:100;background:rgba(10,30,36,.6);display:grid;place-items:center;padding:16px}
+.boom canvas{position:absolute;inset:0;pointer-events:none}
+.boomcard{position:relative;background:#fff;border-radius:24px;padding:26px 22px;max-width:380px;text-align:center;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both;display:grid;gap:10px;justify-items:center}
+.boomcard h2{margin:0;font-size:1.45rem}.boomcard p{margin:0;color:#456}.boomtag{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ff6b3d!important;font-size:.8rem}
+.boomkiga .kiga{width:130px;height:110px}.boomcard .btn{width:100%}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(max-width:420px){.rwcard{flex-direction:column;align-items:flex-start}}

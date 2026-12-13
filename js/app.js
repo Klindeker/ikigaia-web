@@ -25,6 +25,28 @@ function mtxt(k){var n=mods(k).length;return n?(mdone(k)+"/"+n+" lecciones"):""}
 var LB={none:"Pendiente",started:"Empezado",done:"✓ Terminado",skipped:"Saltado"};
 $("ruta").innerHTML=(R.rec||[]).filter(function(k){return CAT[k]}).map(function(k,n){var st=(R.c||{})[k]||"none";return'<button type="button" class="item rstep st-'+st+'" data-k="'+k+'"><span class="kind">Paso '+(n+1)+' · '+LB[st]+((R.skip||{})[k]?' ('+esc((R.skip||{})[k])+')':'')+'</span><h3>'+CAT[k][0]+'</h3>'+lbadge(k)+'<span class="rgo">Ver →</span></button>'}).join("");
 if(window.IkPath)IkPath.route($("mypath"),(R.rec||[]).filter(function(k){return CAT[k]}).map(function(k){return{name:(window.IkCat&&IkCat[k]&&IkCat[k].s)?IkCat[k].s+" ("+(CAT[k][0].match(/\(([^)]*)\)\s*$/)||[0,""])[1]+")":CAT[k][0],st:(R.c||{})[k]||"none",prog:mdone(k)?mtxt(k):"",lang:lang(k)}}));
+/* Premio: 3 cursos terminados = sesión de coaching gratuita */
+var GOAL=3,BOOK="https://calendar.app.google/4vXESbz1hK6KTVC2A",RK="ikigaia-reward-v1";
+var nDone=Object.keys(R.c||{}).filter(function(k){return R.c[k]==="done"&&window.IkCat&&IkCat[k]}).length;
+var RW=get(RK,{});
+function rewardCard(){var b=$("reward");if(!b)return;
+ if(nDone>=GOAL){b.innerHTML='<div class="rwcard on">'+(window.IkMascot?IkMascot("happy"):"")+'<div><b>🎁 Tienes una sesión de coaching gratuita</b><p>Has terminado '+nDone+' cursos. Resérvala cuando quieras e indica que vienes por el premio de la app.</p><a class="btn" href="'+BOOK+'" target="_blank" rel="noopener" data-rw="book">Reservar mi sesión</a></div></div>'}
+ else{var dots="";for(var q=0;q<GOAL;q++)dots+='<span class="'+(q<nDone?"on":"")+'">'+(q<nDone?"✓":(q+1))+'</span>';
+  b.innerHTML='<div class="rwcard"><div class="rwdots">'+dots+'<span class="gift">🎁</span></div><div><b>'+(GOAL-nDone===1?"¡Te falta 1 curso":"Te faltan "+(GOAL-nDone)+" cursos")+' para tu sesión de coaching gratuita!</b><p>Termina '+GOAL+' cursos de tu ruta y te regalamos una sesión de coaching personal.</p></div></div>'}}
+rewardCard();
+document.addEventListener("click",function(e){if(e.target.closest("[data-rw=book]")){RW.reservado=new Date().toISOString();try{localStorage.setItem(RK,JSON.stringify(RW))}catch(_){}track("premio/reservar","Premio: reserva coaching")}});
+function boom(){var ov=document.createElement("div");ov.className="boom";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-labelledby","bm-t");
+ ov.innerHTML='<canvas aria-hidden="true"></canvas><div class="boomcard"><div class="boomkiga">'+(window.IkMascot?IkMascot("happy"):"")+'</div><p class="boomtag">¡Premio desbloqueado!</p><h2 id="bm-t">¡Bomba! 💥 Has terminado '+GOAL+' cursos</h2><p>Te has ganado una <b>sesión de coaching gratuita</b> para revisar tu avance y preparar tu siguiente paso.</p><a class="btn big" href="'+BOOK+'" target="_blank" rel="noopener" data-rw="book">Reservar mi sesión gratis</a><button type="button" class="btn line" id="bm-x">Más tarde</button></div>';
+ document.body.appendChild(ov);document.body.classList.add("noscroll");track("premio/desbloqueado","Premio desbloqueado: 3 cursos");
+ var cv=ov.querySelector("canvas"),cx=cv.getContext("2d"),W,H,P=[],C=["#ff6b3d","#ffb547","#2e9d5b","#1f9bb3","#f5b50a","#ffffff"],t0=performance.now(),red=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener("resize",size);
+ function burst(x,y,n){for(var q=0;q<n;q++){var a=Math.random()*Math.PI*2,s=4+Math.random()*9;P.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,r:3+Math.random()*5,c:C[q%C.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:1})}}
+ if(!red){burst(W/2,H*.38,140);setTimeout(function(){burst(W*.2,H*.3,70)},350);setTimeout(function(){burst(W*.8,H*.3,70)},650)}
+ (function loop(t){cx.clearRect(0,0,W,H);P.forEach(function(p){p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=.006;cx.save();cx.globalAlpha=Math.max(p.life,0);cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()});P=P.filter(function(p){return p.life>0&&p.y<H+40});if(P.length&&document.body.contains(ov))requestAnimationFrame(loop)})(t0);
+ function close(){ov.remove();document.body.classList.remove("noscroll")}
+ ov.querySelector("#bm-x").onclick=close;ov.addEventListener("click",function(e){if(e.target===ov)close()});ov.querySelector("[data-rw=book]").addEventListener("click",function(){setTimeout(close,300)})}
+if(nDone>=GOAL&&!RW.visto){RW.visto=new Date().toISOString();try{localStorage.setItem(RK,JSON.stringify(RW))}catch(_){}setTimeout(boom,500)}
+window.IkBoom=boom;
 var OK="ikigaia-open",cur=null;
 function saveR(){try{localStorage.setItem("ikigaia-ruta-v1",JSON.stringify(R))}catch(_){}}
 function sheet(k,back,li){cur=k;var c=CAT[k],st=(R.c||{})[k]||"none",ext=c[1].indexOf("http")===0;
@@ -59,7 +81,7 @@ window.addEventListener("pageshow",checkBack);setTimeout(checkBack,300);
 $("lvname").textContent=L[i][1];$("lvtip").textContent=L[i][2];
 $("lvnum").textContent="Nivel "+(i+1)+" de "+L.length;
 $("lvbar").style.width=pct+"%";$("lvbar").parentNode.setAttribute("aria-valuenow",pct);
-$("lvnext").textContent=next?("Te faltan "+(next[0]-pts)+" puntos para «"+next[1]+"»"):"Has llegado al nivel máximo";
+$("lvnext").textContent=next?((next[0]-pts===1?"Te falta 1 punto":"Te faltan "+(next[0]-pts)+" puntos")+" para «"+next[1]+"»"):"Has llegado al nivel máximo";
 $("st-test").textContent=R.perfil?R.perfil:"Sin hacer";
 $("st-cursos").textContent=(done+mD)+" terminados · "+(started+mS)+" empezados";
 var steps=[];
