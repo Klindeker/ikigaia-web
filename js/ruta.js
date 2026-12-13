@@ -10,11 +10,11 @@ dot:{n:"Dot CSV",u:"https://www.youtube.com/@DotCSV"},
 b3:{n:"Redes neuronales (3Blue1Brown)",u:"https://www.3blue1brown.com/topics/neural-networks"},
 ms:{n:"Trabaja de forma más inteligente con IA (Microsoft Learn)",u:"https://learn.microsoft.com/es-es/training/paths/craft-effective-prompts-copilot-microsoft-365/"},
 sepe:{n:"Cursos gratuitos de Fundae (Digitalízate)",u:"https://www.fundae.es/digitalizate"},
-afl:{n:"AI Fluency (Anthropic Academy)",u:"https://anthropic.skilljar.com/ai-fluency-framework-foundations"},
+afl:{n:"AI Fluency (Claude Academy)",u:"https://academy.claude.com/courses/ai-fluency-framework-foundations"},
 lp:{n:"Learn Prompting",u:"https://learnprompting.org/es/docs/intro"},
 biz:{n:"Transformación de su negocio con IA (Microsoft Learn)",u:"https://learn.microsoft.com/es-es/training/paths/transform-your-business-with-microsoft-ai/"},
 hfa:{n:"AI Agents Course (Hugging Face)",u:"https://huggingface.co/learn/agents-course/unit0/introduction"},
-api:{n:"Building with the Claude API (Anthropic Academy)",u:"https://anthropic.skilljar.com/claude-with-the-anthropic-api"},
+api:{n:"Building with the Claude API (Claude Academy)",u:"https://academy.claude.com/courses/claude-platform-101"},
 met:{n:"Tu primer prompt con método",u:"aprende.html#prompts"}
 };
 if(window.IkCat)Object.keys(IkCat).forEach(function(k){CAT[k]={n:IkCat[k].n,u:IkCat[k].u}});
