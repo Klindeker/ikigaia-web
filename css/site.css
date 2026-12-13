@@ -542,3 +542,30 @@ body.noscroll{overflow:hidden}
 .lessons .shmod.hl{background:#fff7e0;border-radius:10px}
 .lessons .shmod.on span{text-decoration:none}
 .shask{background:#fff3ee;border:2px solid #ff6b3d;border-radius:14px;padding:12px;margin-bottom:12px;text-align:center}.shask p{margin:0 0 8px}
+/* Test estilo app */
+#quiz .path{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.qback{width:44px;height:44px;border-radius:12px;border:0;background:#eef3f4;font-size:1.4rem;cursor:pointer;color:#0e4d5c;flex:none}
+.qback:disabled{opacity:.35;cursor:default}
+.qbar{flex:1;height:14px;background:#d9ebef;border-radius:99px;overflow:hidden}.qbar span{display:block;height:100%;background:linear-gradient(90deg,#1f9bb3,#2bb6d0);border-radius:99px;transition:width .4s}
+.qclose{font-size:1.4rem;color:#0e4d5c;text-decoration:none;padding:4px 6px}
+.qhead{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.qhead h3{margin:.1em 0 0;font-size:1.35rem;line-height:1.25}
+.qsay{margin:0;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4d6a70}
+.kiga{flex:none;animation:kbob 3s ease-in-out infinite}.kiga.happy{animation:kjump 1.2s ease-in-out infinite}
+@keyframes kbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes kjump{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-8px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.kiga{animation:none}}
+#quiz .opts{display:grid;gap:12px}#quiz .opts.two{grid-template-columns:1fr 1fr}
+#quiz .opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid #d5e1e4;border-bottom-width:5px;border-radius:16px;padding:14px;font:inherit;font-weight:600;color:#123;cursor:pointer;transition:transform .08s,border-color .15s,background .15s}
+#quiz .opt:active{transform:translateY(2px);border-bottom-width:3px}
+#quiz .opt.sel{border-color:#1f9bb3;background:#e8f6fa;color:#0e4d5c}
+#quiz .opt .oi{font-size:1.6rem;line-height:1;flex:none}
+#quiz .opt .ot small{display:block;font-weight:400;color:#567;font-size:.85rem;margin-top:3px}
+#quiz .nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px}
+#quiz .nav #back{display:none}
+.qgo{flex:1;font-size:1.05rem;padding:1em;border-radius:16px;text-transform:uppercase;letter-spacing:.04em}
+.qgo:disabled{opacity:.45;cursor:default}
+.cta.tutor{border:3px solid #ff6b3d}
+@media(max-width:420px){#quiz .opts.two{grid-template-columns:1fr 1fr}#quiz .opt{padding:12px 10px}.qhead h3{font-size:1.2rem}.kiga{width:78px;height:78px}}
+#quiz .path{grid-template-columns:none}#quiz .path::before{display:none}
+#quiz .opt .ot{flex:1}

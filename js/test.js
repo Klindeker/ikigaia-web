@@ -111,9 +111,14 @@ org:{t:"¿Qué tipo de ayuda buscáis?",o:[
 ["Un programa de varias sesiones con seguimiento",{lid:1},"g3"]]}}
 ];
 V[4].est=V[4].oth=V[4].trab;
+const QM={t:"¿Cómo te gustaría aprender?",o:[["Gratis, a mi ritmo",{},"free","🌱","Tu ruta de cursos gratuitos y la app para seguir tu progreso"],["Con tutor",{},"tutor","🧑‍🏫","Sesiones de acompañamiento: primera sesión gratuita para conocernos"]]};
+const QS={t:"¿Cómo nos has conocido?",o:[["LinkedIn",{},"src-linkedin","💼"],["Google",{},"src-google","🔎"],["Me lo recomendó alguien",{},"src-reco","🤝"],["En una charla o taller",{},"src-charla","🎤"],["Otras redes sociales",{},"src-redes","📱"],["Otro",{},"src-otro","💬"]]};
+V.push({est:QM,trab:QM,org:QM,oth:QM},{est:QS,trab:QS,org:QS,oth:QS});
 const seg=()=>[ "est","trab","trab","trab","org","oth"][ans[0]]||"trab";
 const qv=k=>k===0?Q1:V[k-1][seg()];
-const Q={length:6};
+const Q={length:8};
+const ICO=[["🎓","💼","💻","🧭","🏛️","💬"],["😟","🤔","😵‍💫","🚀","📈"],["🌱","💬","⚡","🛠️"],["🧭","📚","🎯","🤝"],["🗺️","⏰","🧩","🔎","🏢","🙋"],["🧭","📋","🤝","👥"]];
+const SAY=["¡Hola! Soy Kiga y te acompaño en este test. Empecemos:","Cuéntame un poco más:","Vamos bien. Ahora:","Ya casi lo tenemos:","Esto me ayuda a afinar tu ruta:","Una más y te enseño tu perfil:","¡Tu ruta está casi lista! Elige cómo seguir:","Última pregunta, por curiosidad:"];
 const C={
 eoai:["Curso · Español","Elementos de la IA","El punto de partida de referencia: qué es la IA, sin matemáticas ni código.","Gratis, con certificado · ~30 h","https://www.elementsofai.com/es/"],
 ai4e:["Curso · Español","IA para todos (Andrew Ng)","Qué puede y qué no puede hacer la IA y cómo se aplica en una organización.","Clases gratis · ~7 h","https://www.coursera.org/learn/ai-for-everyone-es"],
@@ -151,13 +156,15 @@ const FMT={g0:["Lo que buscáis: una charla","Una historia real que inspire y or
 let ans=[],i=0,other="";
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const $=id=>document.getElementById(id);
-const path=$("path"),qEl=$("q"),back=$("back"),res=$("res"),quiz=$("quiz");
-function drawPath(){path.innerHTML=Array.from({length:Q.length},(_,k)=>k).map(k=>`<div class="stone ${k<i||ans[k]!=null&&k!==i?"done":""} ${k===i?"now":""}">${k+1}</div>`).join("")}
+const path=$("path"),qEl=$("q"),back=$("back"),go=$("go"),res=$("res"),quiz=$("quiz");
+path.addEventListener("click",e=>{if(e.target.id==="qback"&&i>0){i--;show()}});
+go.addEventListener("click",()=>{if(ans[i]==null)return;const o=qv(i).o[ans[i]];if(o[2]==="other"){$("otherGo").click();return}next()});
+function drawPath(){const pc=Math.round(i/Q.length*100);path.innerHTML=`<button type="button" class="qback" id="qback" aria-label="Pregunta anterior" ${i===0?"disabled":""}>↶</button><div class="qbar" role="progressbar" aria-label="Progreso del test" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${Math.max(pc,4)}%"></span></div><a class="qclose" href="${/[?&]app=1/.test(location.search)?"app.html":"index.html"}" aria-label="Salir del test">✕</a>`}
 function show(){
 drawPath();
-const q=qv(i);
-qEl.innerHTML=`<p class="qn">Paso ${i+1} de ${Q.length}</p><h3>${q.t}</h3><div class="opts">${q.o.map((o,k)=>`<button type="button" class="opt ${ans[i]===k?"sel":""}" data-k="${k}">${o[0]}</button>`).join("")}</div>${ans[i]!=null&&q.o[ans[i]][2]==="other"?otherBox():""}`;
-back.disabled=i===0;
+const q=qv(i),ic=ICO[i]||[],short=q.o.every(o=>o[0].length<=26&&!o[4]);
+qEl.innerHTML=`<div class="qhead">${window.IkMascot?IkMascot(i===6?"happy":"talk"):""}<div><p class="qsay">${SAY[i]||""}</p><h3>${q.t}</h3></div></div><div class="opts ${short?"two":""}">${q.o.map((o,k)=>`<button type="button" class="opt ${ans[i]===k?"sel":""}" data-k="${k}" aria-pressed="${ans[i]===k}"><span class="oi" aria-hidden="true">${o[3]||ic[k]||"•"}</span><span class="ot">${o[0]}${o[4]?`<small>${o[4]}</small>`:""}</span></button>`).join("")}</div>${ans[i]!=null&&q.o[ans[i]][2]==="other"?otherBox():""}`;
+back.disabled=i===0;go.disabled=ans[i]==null||(q.o[ans[i]][2]==="other"&&!other);go.textContent=i===Q.length-1?"Ver mi resultado":"Continuar";
 }
 function otherBox(){return `<div class="other"><label for="otherTxt">Cuéntanos brevemente tu situación</label><div class="orow"><input id="otherTxt" type="text" maxlength="120" placeholder="Por ejemplo: autónomo, en paro, cambiando de sector…"><button type="button" class="btn" id="otherGo">Continuar</button></div></div>`}
 function next(){if(i<Q.length-1){i++;show()}else result()}
@@ -166,7 +173,7 @@ if(e.target.id==="otherGo"){const v=$("otherTxt").value.trim();if(!v){$("otherTx
 const b=e.target.closest(".opt");if(!b)return;if(!started){started=true;track("test-iniciado","Test iniciado")}if(i===0&&ans[0]!==+b.dataset.k)ans.length=0;ans[i]=+b.dataset.k;
 if(qv(i).o[ans[i]][2]==="other"){show();const t=$("otherTxt");t.value=other;t.focus();return}
 if(i===0)other="";
-b.classList.add("sel");setTimeout(next,220)});
+show()});
 qEl.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="otherTxt"){e.preventDefault();$("otherGo").click()}});
 back.addEventListener("click",()=>{if(i>0){i--;show()}});
 function result(){
@@ -177,6 +184,7 @@ let talks=[...p.t];
 if(fl.has("fear")&&!talks.includes("piedras"))talks.splice(1,0,"piedras");
 if(org&&!talks.includes("empresa"))talks.push("empresa");
 track("test-completado/"+key,"Test completado: "+p.n);
+const tutor=fl.has("tutor"),src=[...fl].find(f=>f.startsWith("src-"));track("test/modo/"+(tutor?"tutor":"gratis"),"Modo: "+(tutor?"con tutor":"gratis"));if(src)track("test/origen/"+src.slice(4),"Nos conoció por: "+src.slice(4));
 const tip=[...fl].find(f=>TIP[f]),fmt=[...fl].find(f=>FMT[f]);
 const cta=org?["Una primera sesión gratuita para tu organización","10 minutos para entender vuestro colectivo y proponeros la charla o el acompañamiento que más valor os aporte. Antes de contratar nada, conocéis al equipo que lo impartiría.","Reservar sesión gratuita"]:["Tu primera sesión de orientación, gratis","10 minutos para revisar tu resultado y salir con un siguiente paso claro. Sin compromiso: antes de contratar nada, ves quién hay detrás.","Reservar mi sesión gratuita"];
 res.innerHTML=`<div class="prof"><div><span class="tag">Tu perfil</span><h2>${p.n}</h2><p class="lede">${p.l}</p>${other?`<p class="sit">Tu situación: ${esc(other)}</p>`:""}<div class="mailres" id="mailres"><b>¿Te enviamos tu resultado por email?</b><p>Te lo mandamos con los próximos pasos y algunos recursos para tu perfil. Sin spam.</p><form id="mailForm"><div class="orow"><input id="mailIn" type="email" required autocomplete="email" placeholder="tu@email.com" aria-label="Tu email"><button class="btn" type="submit">Enviármelo</button></div><label class="consent"><input type="checkbox" id="mailOk" required> <span>Acepto la <a href="privacidad.html">política de privacidad</a> y que me escribáis sobre mi resultado.</span></label></form></div></div>
@@ -187,10 +195,10 @@ res.innerHTML=`<div class="prof"><div><span class="tag">Tu perfil</span><h2>${p.
 <div class="sec"><h3>Puedes empezar ya</h3><ol class="steps">${p.s.map(s=>`<li><span>${s}</span></li>`).join("")}</ol></div>
 <div class="sec"><h3>Charlas y talleres que te ayudarán</h3><div class="talks">${talks.slice(0,4).map(t=>{const d=T[t];return `<div class="talk"><span class="kind">${d[0]}</span>${d[3]?'<span class="soon">Próximamente</span>':""}<b>${d[1]}</b><p>${d[2]}</p></div>`}).join("")}</div></div>
 <div class="after"><button class="sec2" type="button" id="copy">Copiar mi resultado</button><button class="sec2" type="button" id="again">Repetir el test</button></div>`;
-quiz.style.display="none";res.classList.add("on");if(window.IkRuta){IkRuta.setProfile(p.n,coursesFor(key));IkRuta.enhance(res)}if(/[?&]app=1/.test(location.search)||window.matchMedia("(display-mode: standalone)").matches){var ab=document.createElement("div");ab.className="appback";ab.innerHTML='<p>Ya tienes tu perfil y tu ruta.</p><a class="btn big" href="app.html">Ver mi nivel y mi ruta</a>';res.insertBefore(ab,res.firstChild)}res.scrollIntoView({behavior:"smooth",block:"start"});
+quiz.style.display="none";res.classList.add("on");{const ct=res.querySelector(".cta");if(ct){if(tutor){ct.classList.add("tutor");const h=ct.querySelector("h3");if(h)h.insertAdjacentHTML("beforebegin",'<span class="tag">Has elegido aprender con tutor</span>');res.insertBefore(ct,res.firstChild)}}}if(window.IkRuta){IkRuta.setProfile(p.n,coursesFor(key));IkRuta.enhance(res)}if(/[?&]app=1/.test(location.search)||window.matchMedia("(display-mode: standalone)").matches){var ab=document.createElement("div");ab.className="appback";ab.innerHTML='<p>Ya tienes tu perfil y tu ruta.</p><a class="btn big" href="app.html">Ver mi nivel y mi ruta</a>';res.insertBefore(ab,res.firstChild)}res.scrollIntoView({behavior:"smooth",block:"start"});
 $("resBook").addEventListener("click",()=>track("reserva/test-"+key,"Reserva desde el test: "+p.n));
 $("mailForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button");b.disabled=true;
-const body=JSON.stringify({access_key:"14d08db5-c3b8-4e7e-ab9b-5f097a81cf48",subject:"Resultado del test: "+p.n,from_name:"Test IkigaIA",email:$("mailIn").value.trim(),perfil:p.n,cursos:coursesFor(key).map(c=>C[c][1]+" ("+C[c][4]+")").join(" | "),situacion:other||"",consentimiento:"si"});
+const body=JSON.stringify({access_key:"14d08db5-c3b8-4e7e-ab9b-5f097a81cf48",subject:"Resultado del test: "+p.n,from_name:"Test IkigaIA",email:$("mailIn").value.trim(),perfil:p.n,cursos:coursesFor(key).map(c=>C[c][1]+" ("+C[c][4]+")").join(" | "),situacion:other||"",modo:tutor?"Con tutor":"Gratis",origen:src?src.slice(4):"",consentimiento:"si"});
 try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body});const j=await r.json();if(!j.success)throw 0;$("mailres").innerHTML='<b>¡Hecho!</b><p class="ok">Te enviaremos tu resultado en breve. Mientras tanto, si quieres, reserva tu sesión gratuita.</p>';track("test-email/"+key,"Email de resultado: "+p.n)}catch(_){b.disabled=false;b.textContent="Reintentar"}});
 $("again").addEventListener("click",()=>{ans=[];i=0;res.classList.remove("on");quiz.style.display="";show()});
 $("copy").addEventListener("click",async e=>{const txt=`Mi perfil IkigaIA: ${p.n}\n${other?"Mi situación: "+other+"\n":""}Charlas: ${talks.slice(0,4).map(t=>T[t][1]).join(", ")}\nCursos recomendados:\n- ${coursesFor(key).map(c=>C[c][1]+": "+(C[c][4].startsWith("http")?C[c][4]:"https://ikigaia.es/"+C[c][4])).join("\n- ")}\nPasos:\n- ${p.s.join("\n- ")}`;try{await navigator.clipboard.writeText(txt);e.target.textContent="Copiado"}catch(_){e.target.textContent="No se pudo copiar"}});
