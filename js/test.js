@@ -6,7 +6,7 @@ const track=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)w
 let started=false;
 const Q1={t:"¿Cuál es tu situación ahora?",o:[
 ["Estoy estudiando o buscando mi primer empleo",{exp:3}],
-["Trabajo en un puesto no técnico (administración, ventas, atención al cliente…)",{prof:3}],
+["Trabajo en un puesto no técnico (oficina, ventas, atención…)",{prof:3}],
 ["Trabajo en un perfil técnico o de datos",{tec:3}],
 ["Dirijo un equipo o un área",{lid:2,prof:1}],
 ["Represento a una entidad, universidad o empresa",{lid:3},"org"],
@@ -159,11 +159,11 @@ const $=id=>document.getElementById(id);
 const path=$("path"),qEl=$("q"),back=$("back"),go=$("go"),res=$("res"),quiz=$("quiz");
 path.addEventListener("click",e=>{if(e.target.id==="qback"&&i>0){i--;show()}});
 go.addEventListener("click",()=>{if(ans[i]==null)return;const o=qv(i).o[ans[i]];if(o[2]==="other"){$("otherGo").click();return}next()});
-function drawPath(){const pc=Math.round(i/Q.length*100);path.innerHTML=`<button type="button" class="qback" id="qback" aria-label="Pregunta anterior" ${i===0?"disabled":""}>↶</button><div class="qbar" role="progressbar" aria-label="Progreso del test" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${Math.max(pc,4)}%"></span></div><a class="qclose" href="${/[?&]app=1/.test(location.search)?"app.html":"index.html"}" aria-label="Salir del test">✕</a>`}
+function drawPath(){const pc=Math.round(i/Q.length*100);path.innerHTML=`<button type="button" class="qback" id="qback" aria-label="Pregunta anterior" ${i===0?"disabled":""}>↶</button><div class="qbar" role="progressbar" aria-label="Progreso del test" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${Math.max(pc,4)}%"></span></div><span class="qcount">${i+1}/${Q.length}</span>`}
 function show(){
 drawPath();
-const q=qv(i),ic=ICO[i]||[],short=q.o.every(o=>o[0].length<=26&&!o[4]);
-qEl.innerHTML=`<div class="qhead">${window.IkMascot?IkMascot(i===6?"happy":"talk"):""}<div><p class="qsay">${SAY[i]||""}</p><h3>${q.t}</h3></div></div><div class="opts ${short?"two":""}">${q.o.map((o,k)=>`<button type="button" class="opt ${ans[i]===k?"sel":""}" data-k="${k}" aria-pressed="${ans[i]===k}"><span class="oi" aria-hidden="true">${o[3]||ic[k]||"•"}</span><span class="ot">${o[0]}${o[4]?`<small>${o[4]}</small>`:""}</span></button>`).join("")}</div>${ans[i]!=null&&q.o[ans[i]][2]==="other"?otherBox():""}`;
+const q=qv(i),ic=ICO[i]||[],short=true;
+document.body.classList.add("quizzing");qEl.innerHTML=`<div class="qhead">${window.IkMascot?IkMascot(i===6?"happy":"talk"):""}<div><p class="qsay">${SAY[i]||""}</p><h3>${q.t}</h3></div></div><div class="opts ${short?"two":""}">${q.o.map((o,k)=>`<button type="button" class="opt ${ans[i]===k?"sel":""}" data-k="${k}" aria-pressed="${ans[i]===k}"><span class="oi" aria-hidden="true">${o[3]||ic[k]||"•"}</span><span class="ot">${o[0]}${o[4]?`<small>${o[4]}</small>`:""}</span></button>`).join("")}</div>${ans[i]!=null&&q.o[ans[i]][2]==="other"?otherBox():""}`;
 back.disabled=i===0;go.disabled=ans[i]==null||(q.o[ans[i]][2]==="other"&&!other);go.textContent=i===Q.length-1?"Ver mi resultado":"Continuar";
 }
 function otherBox(){return `<div class="other"><label for="otherTxt">Cuéntanos brevemente tu situación</label><div class="orow"><input id="otherTxt" type="text" maxlength="120" placeholder="Por ejemplo: autónomo, en paro, cambiando de sector…"><button type="button" class="btn" id="otherGo">Continuar</button></div></div>`}
@@ -195,7 +195,7 @@ res.innerHTML=`<div class="prof"><div><span class="tag">Tu perfil</span><h2>${p.
 <div class="sec"><h3>Puedes empezar ya</h3><ol class="steps">${p.s.map(s=>`<li><span>${s}</span></li>`).join("")}</ol></div>
 <div class="sec"><h3>Charlas y talleres que te ayudarán</h3><div class="talks">${talks.slice(0,4).map(t=>{const d=T[t];return `<div class="talk"><span class="kind">${d[0]}</span>${d[3]?'<span class="soon">Próximamente</span>':""}<b>${d[1]}</b><p>${d[2]}</p></div>`}).join("")}</div></div>
 <div class="after"><button class="sec2" type="button" id="copy">Copiar mi resultado</button><button class="sec2" type="button" id="again">Repetir el test</button></div>`;
-quiz.style.display="none";res.classList.add("on");{const ct=res.querySelector(".cta");if(ct){if(tutor){ct.classList.add("tutor");const h=ct.querySelector("h3");if(h)h.insertAdjacentHTML("beforebegin",'<span class="tag">Has elegido aprender con tutor</span>');res.insertBefore(ct,res.firstChild)}}}if(window.IkRuta){IkRuta.setProfile(p.n,coursesFor(key));IkRuta.enhance(res)}if(/[?&]app=1/.test(location.search)||window.matchMedia("(display-mode: standalone)").matches){var ab=document.createElement("div");ab.className="appback";ab.innerHTML='<p>Ya tienes tu perfil y tu ruta.</p><a class="btn big" href="app.html">Ver mi nivel y mi ruta</a>';res.insertBefore(ab,res.firstChild)}res.scrollIntoView({behavior:"smooth",block:"start"});
+quiz.style.display="none";res.classList.add("on");document.body.classList.remove("quizzing");{const ct=res.querySelector(".cta");if(ct){if(tutor){ct.classList.add("tutor");const h=ct.querySelector("h3");if(h)h.insertAdjacentHTML("beforebegin",'<span class="tag">Has elegido aprender con tutor</span>');res.insertBefore(ct,res.firstChild)}}}if(window.IkRuta){IkRuta.setProfile(p.n,coursesFor(key));IkRuta.enhance(res)}if(/[?&]app=1/.test(location.search)||window.matchMedia("(display-mode: standalone)").matches){var ab=document.createElement("div");ab.className="appback";ab.innerHTML='<p>Ya tienes tu perfil y tu ruta.</p><a class="btn big" href="app.html">Ver mi nivel y mi ruta</a>';res.insertBefore(ab,res.firstChild)}res.scrollIntoView({behavior:"smooth",block:"start"});
 $("resBook").addEventListener("click",()=>track("reserva/test-"+key,"Reserva desde el test: "+p.n));
 $("mailForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button");b.disabled=true;
 const body=JSON.stringify({access_key:"14d08db5-c3b8-4e7e-ab9b-5f097a81cf48",subject:"Resultado del test: "+p.n,from_name:"Test IkigaIA",email:$("mailIn").value.trim(),perfil:p.n,cursos:coursesFor(key).map(c=>C[c][1]+" ("+C[c][4]+")").join(" | "),situacion:other||"",modo:tutor?"Con tutor":"Gratis",origen:src?src.slice(4):"",consentimiento:"si"});
