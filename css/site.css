@@ -657,3 +657,5 @@ body.noscroll{overflow:hidden}
 #qf .btn{width:100%;margin-top:8px}
 .qres{text-align:center;display:grid;gap:8px;justify-items:center}.qres .kiga{width:110px;height:94px}.qres h3{margin:0}.qres .btn{width:100%}
 .qfix{text-align:left;font-size:.9rem;color:#456;padding-left:18px}.qfix li{margin-bottom:8px}
+.langsw{font-weight:700;font-size:.85rem;letter-spacing:.05em;border:1.5px solid currentColor;border-radius:8px;padding:.25em .55em;opacity:.85;text-decoration:none}
+.langsw:hover{opacity:1}
