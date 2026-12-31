@@ -659,3 +659,7 @@ body.noscroll{overflow:hidden}
 .qfix{text-align:left;font-size:.9rem;color:#456;padding-left:18px}.qfix li{margin-bottom:8px}
 .langsw{font-weight:700;font-size:.85rem;letter-spacing:.05em;border:1.5px solid currentColor;border-radius:8px;padding:.25em .55em;opacity:.85;text-decoration:none}
 .langsw:hover{opacity:1}
+.pasito .btn,.band.alt .pasito a.btn{color:#fff}
+.pasito{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:center;max-width:900px}
+.pasito video{width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#0f4a58;display:block}
+@media(max-width:640px){.pasito{grid-template-columns:minmax(0,1fr)}.pasito video{max-width:260px;margin-inline:auto}}
